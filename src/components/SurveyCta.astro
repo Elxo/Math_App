@@ -1,0 +1,9 @@
+---
+import { lv } from '../i18n/lv';
+import { routes } from '../lib/url';
+---
+
+<aside class="cta-band" aria-label={lv.nav.survey}>
+  <p>{lv.surveyCta.text}</p>
+  <a class="btn" href={routes.survey()}>{lv.surveyCta.button}</a>
+</aside>

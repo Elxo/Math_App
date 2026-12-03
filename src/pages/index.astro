@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SurveyCta from '../components/SurveyCta.astro';
+import { config } from '../config';
+import { lv } from '../i18n/lv';
+import { routes } from '../lib/url';
+import { getTopics, getSubtopics } from '../lib/content';
+import { renderMath } from '../lib/render-math';
+
+const topics = await getTopics();
+const subtopics = await getSubtopics();
+const cards = topics.map((t) => {
+  const pilot = subtopics.find((s) => s.topicId === t.id && s.status === 'pilot');
+  return { ...t, pilot };
+});
+---
+
+<BaseLayout title={config.siteName}>
+  <section class="hero">
+    <h1>{lv.landing.title}</h1>
+    <p class="lead">{lv.landing.lead}</p>
+    <ul>
+      {lv.landing.points.map((p) => <li>{p}</li>)}
+    </ul>
+    <div class="btn-row">
+      <a class="btn" href="#temas">{lv.landing.tryCta}</a>
+      <a class="btn btn-secondary" href={routes.survey()}>{lv.landing.surveyCta}</a>
+    </div>
+  </section>
+
+  <h2 id="temas">{lv.landing.topicsHeading}</h2>
+  <div class="grid grid-3">
+    {
+      cards.map((t) => (
+        <article class="card card-accent topic-card" data-accent={t.id}>
+          <h3>
+            <a href={routes.topic(t.id)}>{t.title}</a>
+          </h3>
+          {t.pilot && (
+            <p class="small">
+              <span class="muted">{lv.landing.pilotLabel}</span> <span set:html={renderMath(t.pilot.title)} />
+            </p>
+          )}
+          <a class="btn btn-small" href={routes.topic(t.id)} aria-label={`${lv.landing.openTopic}: ${t.title}`}>
+            {lv.landing.openTopic}
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <SurveyCta />
+</BaseLayout>

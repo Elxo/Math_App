@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SkillStatus from '../../../components/SkillStatus.astro';
+import { lv } from '../../../i18n/lv';
+import { routes } from '../../../lib/url';
+import { getTopics, getSubtopics, getBlocks } from '../../../lib/content';
+import { renderMath } from '../../../lib/render-math';
+import type { Topic } from '../../../content/schemas';
+
+export async function getStaticPaths() {
+  const topics = await getTopics();
+  return topics.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
+}
+
+const { topic } = Astro.props as { topic: Topic };
+const allSubtopics = await getSubtopics();
+const blocks = await getBlocks();
+const blockById = new Map(blocks.map((b) => [b.id, b]));
+const subById = new Map(allSubtopics.map((s) => [s.id, s]));
+
+const prereqBlocks = topic.prerequisites.map((id) => blockById.get(id)!);
+const subtopics = topic.subtopics.map((id) => subById.get(id)!);
+const pilot = subtopics.find((s) => s.status === 'pilot');
+
+/** A prerequisite chip: block (link), pilot subtopic (link) or coming-soon subtopic (no link). */
+const chip = (id: string) => {
+  const b = blockById.get(id);
+  if (b) return { title: b.data.title, url: routes.prereq(id), soon: false };
+  const s = subById.get(id)!;
+  return {
+    title: s.title,
+    url: s.status === 'pilot' ? routes.subtopic(s.topicId, s.id) : undefined,
+    soon: s.status !== 'pilot',
+  };
+};
+---
+
+<BaseLayout title={topic.title} description={topic.intro} accent={topic.id}>
+  <p class="crumbs"><a href={routes.home()}>← {lv.nav.topics}</a></p>
+  <h1>{topic.title}</h1>
+  <p class="lead">{topic.intro}</p>
+
+  <section class="card card-accent" aria-labelledby="prereq-heading">
+    <h2 id="prereq-heading">{lv.topic.prereqHeading}</h2>
+    <p class="small muted">{lv.topic.prereqLead}</p>
+    <ul class="list-plain prereq-list">
+      {
+        prereqBlocks.map((b) => (
+          <li class="row-item">
+            <span class="row-main">
+              <a class="row-title" href={routes.prereq(b.id)}>
+                {b.data.title}
+              </a>
+              <span class="small muted">{b.data.grade}</span>
+            </span>
+            <SkillStatus skillId={b.id} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="diag-heading">
+    <h2 id="diag-heading">{lv.topic.diagnosticHeading}</h2>
+    <p>{lv.topic.diagnosticLead}</p>
+    <a class="btn" href={routes.diagnostic(topic.id)}>{lv.topic.diagnosticButton}</a>
+  </section>
+
+  <section class="card" aria-labelledby="sub-heading">
+    <h2 id="sub-heading">{lv.topic.subtopicsHeading}</h2>
+    <ol class="list-plain subtopic-list">
+      {
+        subtopics.map((s) => (
+          <li class={`row-item${s.status === 'pilot' ? ' subtopic-pilot' : ''}`}>
+            <span class="row-main">
+              {s.status === 'pilot' ? (
+                <a class="row-title" href={routes.subtopic(topic.id, s.id)} set:html={renderMath(s.title)} />
+              ) : (
+                <span class="row-title muted" set:html={renderMath(s.title)} />
+              )}
+              {s.status === 'pilot' && s.prerequisites.length > 0 && (
+                <span class="chips">
+                  <span class="small muted">{lv.topic.needs}</span>
+                  {s.prerequisites.map((id) => {
+                    const c = chip(id);
+                    return c.url ? (
+                      <a class="chip" href={c.url}>
+                        {c.title}
+                      </a>
+                    ) : (
+                      <span class="chip chip-muted">
+                        {c.title} · {lv.topic.comingSoon}
+                      </span>
+                    );
+                  })}
+                </span>
+              )}
+            </span>
+            {s.status === 'pilot' ? <SkillStatus skillId={s.id} /> : <span class="badge badge-soon">{lv.topic.comingSoon}</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {
+    pilot && (
+      <p class="btn-row">
+        <a class="btn" href={routes.subtopic(topic.id, pilot.id)} set:html={`${renderMath(pilot.title)} →`} />
+      </p>
+    )
+  }
+</BaseLayout>

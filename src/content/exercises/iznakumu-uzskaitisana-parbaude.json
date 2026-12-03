@@ -1,0 +1,30 @@
+{
+  "id": "iznakumu-uzskaitisana-parbaude",
+  "title": "Pārbaudi sevi",
+  "exercises": [
+    {
+      "id": "iznakumu-uzskaitisana-c1",
+      "skillId": "iznakumu-uzskaitisana",
+      "type": "numeric",
+      "prompt": "Cik dažādi iznākumi iespējami, metot divus metamos kauliņus?",
+      "answer": "36",
+      "hint": "Katram no 6 pirmā kauliņa iznākumiem ir 6 otrā kauliņa iznākumi.",
+      "solution": [
+        "Pirmajam kauliņam ir 6 iznākumi, otrajam arī 6.",
+        "Pēc reizināšanas likuma: $6 \\cdot 6 = 36$."
+      ]
+    },
+    {
+      "id": "iznakumu-uzskaitisana-c2",
+      "skillId": "iznakumu-uzskaitisana",
+      "type": "numeric",
+      "prompt": "Cik dažādi iznākumi iespējami, metot divas monētas?",
+      "answer": "4",
+      "hint": "Izraksti tos: ĢĢ, ĢC, …",
+      "solution": [
+        "Iznākumi: ĢĢ, ĢC, CĢ, CC.",
+        "Pavisam $2 \\cdot 2 = 4$."
+      ]
+    }
+  ]
+}

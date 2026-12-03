@@ -1,0 +1,15 @@
+id: pakapes-saknes-logaritmi
+title: Pakāpes, saknes un logaritmi
+intro: Pakāpes un logaritmi ir divi skati uz vienu un to pašu sakarību. Kad to saproti, eksponentvienādojumi un logaritmiskie vienādojumi kļūst daudz vieglāki.
+order: 2
+prerequisites: [pakapes-definicija, pakapju-ipasibas, negativa-un-nulles-pakape, dalas]
+subtopics:
+  - pakapju-ipasibas-atkartojums
+  - n-tas-pakapes-sakne
+  - racionals-kapinatajs
+  - logaritma-definicija
+  - logaritmu-ipasibas
+  - eksponentvienadojumi
+  - logaritmiskie-vienadojumi
+  - eksp-un-log-funkcija
+diagnostic: pakapes-diagnostika

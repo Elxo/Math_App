@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Diagnostic from '../../../components/Diagnostic.tsx';
+import { lv } from '../../../i18n/lv';
+import { routes } from '../../../lib/url';
+import { getTopics, getSubtopics, getBlocks, getExerciseSet, prepareExercise, setSource, hasUnreviewedItems } from '../../../lib/content';
+import type { Topic } from '../../../content/schemas';
+
+export async function getStaticPaths() {
+  const topics = await getTopics();
+  return topics.map((topic) => ({ params: { topic: topic.id }, props: { topic } }));
+}
+
+const { topic } = Astro.props as { topic: Topic };
+const set = await getExerciseSet(topic.diagnostic);
+const exercises = set.exercises.map(prepareExercise);
+const blocks = await getBlocks();
+const skillIds = [...new Set(set.exercises.map((e) => e.skillId))];
+const skills = skillIds.map((id) => {
+  const b = blocks.find((x) => x.id === id)!;
+  return { id, title: b.data.title, url: routes.prereq(id) };
+});
+const pilot = (await getSubtopics()).find((s) => s.topicId === topic.id && s.status === 'pilot')!;
+---
+
+<BaseLayout title={lv.diagnostic.title(topic.title)} accent={topic.id} draft={hasUnreviewedItems(set)}>
+  <p class="crumbs"><a href={routes.topic(topic.id)}>← {topic.title}</a></p>
+  <h1>{lv.diagnostic.title(topic.title)}</h1>
+  <Diagnostic
+    client:load
+    setId={set.id}
+    exercises={exercises}
+    skills={skills}
+    subtopic={{ title: pilot.title, url: routes.subtopic(topic.id, pilot.id) }}
+  />
+  <p class="set-source small muted">{lv.exercise.sourceLabel} {setSource(set)}</p>
+</BaseLayout>

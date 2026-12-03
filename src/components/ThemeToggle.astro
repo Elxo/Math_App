@@ -1,0 +1,120 @@
+---
+/**
+ * Header button cycling the theme: Gaišs → Tumšs → Kā ierīcē.
+ * The stored choice (localStorage "msk:theme") is applied before first paint by
+ * the inline script in BaseLayout; "Kā ierīcē" removes the key and the attribute.
+ */
+import { lv } from '../i18n/lv';
+---
+
+<button type="button" class="theme-toggle" aria-label={lv.theme.toggle} aria-describedby="theme-desc" data-theme-toggle>
+  <svg class="ti ti-light" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5"></circle>
+    <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"></path>
+  </svg>
+  <svg class="ti ti-dark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>
+  </svg>
+  <svg class="ti ti-system" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.5"></circle>
+    <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="ti-fill"></path>
+  </svg>
+  <span class="theme-name" aria-hidden="true"></span>
+</button>
+<span id="theme-desc" class="visually-hidden"></span>
+<span id="theme-live" class="visually-hidden" aria-live="polite"></span>
+
+<script>
+  import { lv } from '../i18n/lv';
+
+  type Pref = 'light' | 'dark' | 'system';
+  const KEY = 'msk:theme';
+  const order: Pref[] = ['light', 'dark', 'system'];
+  const names: Record<Pref, string> = { light: lv.theme.light, dark: lv.theme.dark, system: lv.theme.system };
+
+  const read = (): Pref => {
+    try {
+      const v = localStorage.getItem(KEY);
+      return v === 'light' || v === 'dark' ? v : 'system';
+    } catch {
+      return 'system';
+    }
+  };
+
+  const apply = (pref: Pref, announce = false) => {
+    const root = document.documentElement;
+    if (pref === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', pref);
+    try {
+      if (pref === 'system') localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, pref);
+    } catch {
+      /* storage unavailable: the choice lasts for this page only */
+    }
+    document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) => {
+      btn.dataset.pref = pref;
+      btn.title = `${lv.theme.toggle} (${names[pref]})`;
+      btn.querySelector('.theme-name')!.textContent = names[pref];
+    });
+    const desc = document.getElementById('theme-desc');
+    if (desc) desc.textContent = lv.theme.current(names[pref]);
+    const live = document.getElementById('theme-live');
+    if (live && announce) live.textContent = lv.theme.current(names[pref]);
+  };
+
+  let pref = read();
+  apply(pref);
+  document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      pref = order[(order.indexOf(pref) + 1) % order.length];
+      apply(pref, true);
+    }),
+  );
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .theme-toggle:hover {
+    background: var(--surface-2);
+  }
+  .ti {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    display: none;
+  }
+  .ti-dark {
+    fill: currentColor;
+    stroke: none;
+  }
+  .ti-fill {
+    fill: currentColor;
+    stroke: none;
+  }
+  .theme-toggle[data-pref='light'] .ti-light,
+  .theme-toggle[data-pref='dark'] .ti-dark,
+  .theme-toggle[data-pref='system'] .ti-system,
+  .theme-toggle:not([data-pref]) .ti-system {
+    display: block;
+  }
+  @media (max-width: 420px) {
+    .theme-name {
+      display: none;
+    }
+  }
+</style>

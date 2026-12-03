@@ -1,0 +1,30 @@
+{
+  "id": "decimaldalas-un-procenti-parbaude",
+  "title": "Pārbaudi sevi",
+  "exercises": [
+    {
+      "id": "decimaldalas-un-procenti-c1",
+      "skillId": "decimaldalas-un-procenti",
+      "type": "numeric",
+      "prompt": "Pieraksti $0{,}25$ kā parastu daļu.",
+      "answer": "1/4",
+      "hint": "$0{,}25$ ir 25 simtdaļas.",
+      "solution": [
+        "$0{,}25 = \\frac{25}{100}$",
+        "$\\frac{25}{100} = \\frac{1}{4}$"
+      ]
+    },
+    {
+      "id": "decimaldalas-un-procenti-c2",
+      "skillId": "decimaldalas-un-procenti",
+      "type": "numeric",
+      "prompt": "Cik procenti ir $\\frac{3}{8}$? (atbildi skaitli bez % zīmes)",
+      "answer": "37.5",
+      "hint": "Lai daļu pārvērstu procentos, reizini to ar 100.",
+      "solution": [
+        "$\\frac{3}{8} = 3 : 8 = 0{,}375$",
+        "$0{,}375 \\cdot 100 = 37{,}5$, tātad $37{,}5\\%$."
+      ]
+    }
+  ]
+}

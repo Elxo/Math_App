@@ -1,0 +1,100 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import VideoFacade from '../../../components/VideoFacade.astro';
+import ExplanationTabs from '../../../components/ExplanationTabs.astro';
+import ExerciseRunner from '../../../components/ExerciseRunner.tsx';
+import SkillStatus from '../../../components/SkillStatus.astro';
+import { lv } from '../../../i18n/lv';
+import { routes } from '../../../lib/url';
+import { getTopics, getSubtopics, getBlocks, getExerciseSet, prepareExercise, getLearningData, setSource, hasUnreviewedItems } from '../../../lib/content';
+import type { Subtopic, Topic } from '../../../content/schemas';
+
+export async function getStaticPaths() {
+  const topics = await getTopics();
+  const subtopics = await getSubtopics();
+  return subtopics
+    .filter((s) => s.status === 'pilot')
+    .map((subtopic) => ({
+      params: { topic: subtopic.topicId, subtopic: subtopic.id },
+      props: { subtopic, topic: topics.find((t) => t.id === subtopic.topicId)! },
+    }));
+}
+
+const { subtopic, topic } = Astro.props as { subtopic: Subtopic; topic: Topic };
+
+const explanations = (await Promise.all((subtopic.explanations ?? []).map((id) => getEntry('explanations', id)))).filter(
+  (e): e is CollectionEntry<'explanations'> => Boolean(e),
+);
+const set = await getExerciseSet(subtopic.exerciseSet!);
+const practice = subtopic.practiceSet ? await getExerciseSet(subtopic.practiceSet) : undefined;
+const data = await getLearningData();
+const explanationTitles = Object.fromEntries(explanations.map((e) => [e.data.style, e.data.title]));
+const draft = explanations.some((e) => !e.data.reviewed) || hasUnreviewedItems(set, ...(practice ? [practice] : []));
+const runners = [
+  { id: 'uzdevumi', heading: lv.subtopic.exercisesHeading, lead: undefined, set },
+  ...(practice ? [{ id: 'trenins', heading: lv.subtopic.practiceHeading, lead: lv.subtopic.practiceLead, set: practice }] : []),
+];
+
+const blocks = await getBlocks();
+const allSubtopics = await getSubtopics();
+const prereqs = subtopic.prerequisites.map((id) => {
+  const b = blocks.find((x) => x.id === id);
+  if (b) return { id, title: b.data.title, url: routes.prereq(id) };
+  const s = allSubtopics.find((x) => x.id === id)!;
+  return { id, title: s.title, url: s.status === 'pilot' ? routes.subtopic(s.topicId, s.id) : undefined };
+});
+---
+
+<BaseLayout title={subtopic.title} accent={topic.id} draft={draft}>
+  <p class="crumbs"><a href={routes.topic(topic.id)}>← {topic.title}</a></p>
+  <h1>{subtopic.title}</h1>
+  <p class="chips">
+    <span class="small muted">{lv.subtopic.prereqLead}</span>
+    {
+      prereqs.map((p) =>
+        p.url ? (
+          <a class="chip" href={p.url}>
+            {p.title}
+          </a>
+        ) : (
+          <span class="chip chip-muted">
+            {p.title} · {lv.topic.comingSoon}
+          </span>
+        ),
+      )
+    }
+  </p>
+
+  <h2>{lv.subtopic.videoHeading}</h2>
+  <VideoFacade videoKey={subtopic.videoKey} title={subtopic.title} />
+
+  <h2 id="skaidrojums">{lv.subtopic.explanationsHeading}</h2>
+  <p class="small muted">{lv.subtopic.explanationsLead}</p>
+  <ExplanationTabs subtopicId={subtopic.id} explanations={explanations} />
+
+  {
+    runners.map((r, i) => (
+      <section aria-labelledby={r.id}>
+        <h2 id={r.id}>
+          {r.heading} {i === 0 && <SkillStatus skillId={subtopic.id} />}
+        </h2>
+        {r.lead && <p class="small muted">{r.lead}</p>}
+        <ExerciseRunner
+          client:load
+          setId={r.set.id}
+          exercises={r.set.exercises.map(prepareExercise)}
+          data={data}
+          mode="practice"
+          skillId={subtopic.id}
+          surveyUrl={routes.survey()}
+          progressUrl={routes.progress()}
+          explanationTitles={explanationTitles}
+        />
+        <p class="set-source small muted">
+          {lv.exercise.sourceLabel} {setSource(r.set)}
+        </p>
+      </section>
+    ))
+  }
+</BaseLayout>

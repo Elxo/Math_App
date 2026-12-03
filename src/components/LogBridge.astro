@@ -1,0 +1,119 @@
+---
+/** Colour-coded "pāreja" between a^c = b and log_a b = c. */
+import { renderMath } from '../lib/render-math';
+
+interface Props {
+  a?: string;
+  c?: string;
+  b?: string;
+}
+
+const { a = 'a', c = 'c', b = 'b' } = Astro.props;
+const generic = a === 'a' && c === 'c' && b === 'b';
+
+// Colours come from theme tokens via CSS classes (see <style> below).
+const A = `\\htmlClass{lb-a}{${a}}`;
+const C = `\\htmlClass{lb-c}{${c}}`;
+const B = `\\htmlClass{lb-b}{${b}}`;
+
+const power = renderMath(`$${A}^{${C}} = ${B}$`, { allowHtmlClass: true });
+const log = renderMath(`$\\log_{${A}} ${B} = ${C}$`, { allowHtmlClass: true });
+---
+
+<figure class="log-bridge" role="group" aria-label={`${a} pakāpē ${c} ir ${b}; tas pats, kas logaritms ar pamatu ${a} no ${b} ir ${c}`}>
+  <div class="lb-row">
+    <div class="lb-side">
+      <span class="lb-label">pakāpe</span>
+      <span class="lb-expr" set:html={power} />
+    </div>
+    <span class="lb-arrow" aria-hidden="true">⇔</span>
+    <div class="lb-side">
+      <span class="lb-label">logaritms</span>
+      <span class="lb-expr" set:html={log} />
+    </div>
+  </div>
+  {
+    generic && (
+      <figcaption class="lb-legend">
+        <span class="lb-chip lb-a">pamats a</span>
+        <span class="lb-chip lb-c">kāpinātājs c</span>
+        <span class="lb-chip lb-b">rezultāts b</span>
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .log-bridge {
+    margin: 14px 0;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+  }
+  .lb-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .lb-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .lb-expr {
+    font-size: 1.35rem;
+  }
+  .lb-arrow {
+    font-size: 1.6rem;
+    color: var(--accent);
+    animation: lb-pulse 2.4s ease-in-out infinite;
+  }
+  @media (max-width: 479px) {
+    .lb-row {
+      flex-direction: column;
+    }
+    .lb-arrow {
+      rotate: 90deg;
+    }
+  }
+  @keyframes lb-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.25); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lb-arrow { animation: none; }
+  }
+  .lb-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .log-bridge :global(.lb-a) {
+    color: var(--lb-base);
+  }
+  .log-bridge :global(.lb-c) {
+    color: var(--lb-exp);
+  }
+  .log-bridge :global(.lb-b) {
+    color: var(--lb-res);
+  }
+  .lb-chip {
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    padding: 0 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+</style>

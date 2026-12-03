@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { lv } from '../i18n/lv';
+import { routes } from '../lib/url';
+---
+
+<BaseLayout title={lv.notFound.title}>
+  <h1>{lv.notFound.title}</h1>
+  <p>{lv.notFound.text}</p>
+  <p><a class="btn" href={routes.home()}>{lv.notFound.home}</a></p>
+</BaseLayout>

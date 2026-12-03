@@ -1,0 +1,124 @@
+---
+/** Static grid of all outcomes (two dice or two coins) with favourable outcomes highlighted. */
+import { renderMath } from '../lib/render-math';
+
+interface Props {
+  kind: 'dice' | 'coins';
+  /** Which outcomes are favourable. */
+  rule: 'sum-7' | 'doubles' | 'at-least-one-heads' | 'one-of-each' | 'none';
+}
+
+const { kind, rule } = Astro.props;
+
+const values = kind === 'dice' ? ['1', '2', '3', '4', '5', '6'] : ['Ģ', 'C'];
+const isFavourable = (a: string, b: string): boolean => {
+  switch (rule) {
+    case 'sum-7':
+      return Number(a) + Number(b) === 7;
+    case 'doubles':
+      return a === b;
+    case 'at-least-one-heads':
+      return a === 'Ģ' || b === 'Ģ';
+    case 'one-of-each':
+      return a !== b;
+    default:
+      return false;
+  }
+};
+const cellText = (a: string, b: string) => (kind === 'dice' ? String(Number(a) + Number(b)) : a + b);
+
+const n = values.length ** 2;
+const m = values.flatMap((a) => values.map((b) => isFavourable(a, b))).filter(Boolean).length;
+const g = (x: number, y: number): number => (y === 0 ? x : g(y, x % y));
+const d = m === 0 ? 1 : g(m, n);
+const simplified = m === 0 ? '0' : d === n ? '1' : `\\frac{${m / d}}{${n / d}}`;
+const formula = renderMath(`$P = \\frac{m}{n} = \\frac{${m}}{${n}}${d !== 1 ? ` = ${simplified}` : ''}$`);
+
+const caption =
+  kind === 'dice'
+    ? 'Divi metamie kauliņi: rindā — pirmais, kolonnā — otrais. Rūtiņā — punktu summa.'
+    : 'Divas monētas: rindā — pirmā, kolonnā — otrā. Ģ — ģerbonis, C — cipars.';
+---
+
+<figure class={`outcome-grid outcome-${kind}`}>
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="visually-hidden">Pirmais \ otrais</span></th>
+        {values.map((v) => <th scope="col">{v}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        values.map((a) => (
+          <tr>
+            <th scope="row">{a}</th>
+            {values.map((b) => {
+              const fav = isFavourable(a, b);
+              return (
+                <td class={fav ? 'fav' : undefined}>
+                  {cellText(a, b)}
+                  {fav && <span class="visually-hidden"> (labvēlīgs)</span>}
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <figcaption>
+    <span>Labvēlīgie: <strong>m = {m}</strong></span>
+    <span>Visi: <strong>n = {n}</strong></span>
+    <span set:html={formula} />
+  </figcaption>
+</figure>
+
+<style>
+  .outcome-grid {
+    margin: 16px 0;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 0 auto;
+  }
+  caption {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    caption-side: top;
+    text-align: left;
+  }
+  th,
+  td {
+    width: 42px;
+    height: 40px;
+    text-align: center;
+    border: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+  }
+  .outcome-coins th,
+  .outcome-coins td {
+    width: 64px;
+    height: 48px;
+  }
+  td.fav {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 800;
+    box-shadow: inset 0 0 0 2px var(--surface);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    margin-top: 10px;
+    align-items: center;
+  }
+</style>

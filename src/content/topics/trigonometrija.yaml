@@ -1,0 +1,16 @@
+id: trigonometrija
+title: Trigonometrija
+intro: Sinuss, kosinuss un tangenss — no taisnleņķa trijstūra līdz vienības riņķim un vienādojumiem. Eksāmenā trigonometrija parādās gan ģeometrijas, gan funkciju uzdevumos.
+order: 1
+prerequisites: [pitagora-teorema, koordinatu-plakne, specialie-trijsturi, kvadratsaknes]
+subtopics:
+  - gradi-un-radiani
+  - trijsturis-sin-cos-tg
+  - vienibas-rinkis
+  - specialo-lenku-vertibas
+  - pamatidentitate
+  - redukcijas-formulas
+  - trig-grafiki
+  - trig-vienadojumi
+  - sinusu-kosinusu-teorema
+diagnostic: trigonometrija-diagnostika

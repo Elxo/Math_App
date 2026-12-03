@@ -1,0 +1,28 @@
+---
+subtopicId: vienibas-rinkis
+style: visual
+title: Vizuāli
+reviewed: false
+---
+import UnitCircle from '../../components/UnitCircle.tsx';
+
+Iedomājies riņķi, kura centrs ir koordinātu sākumpunktā un **rādiuss ir 1**. To sauc par **vienības riņķi**.
+
+Punkts sāk ceļu no $(1; 0)$ un griežas pa riņķi pretēji pulksteņrādītāja virzienam. Leņķi $\alpha$ mēra no pozitīvās x ass.
+
+Katram leņķim punktam ir divas koordinātas:
+
+- $\cos\alpha$ ir punkta **x** koordināta — cik tālu pa labi (vai pa kreisi) tas ir;
+- $\sin\alpha$ ir punkta **y** koordināta — cik augstu (vai zemu) tas ir.
+
+> Punkts uz vienības riņķa: $(\cos\alpha;\ \sin\alpha)$.
+
+Pavelc punktu un vēro, kā mainās zilā (kosinuss) un sarkanā (sinuss) mala:
+
+<UnitCircle client:visible />
+
+Ievēro:
+
+- augšējā pusē ($0^\circ$–$180^\circ$) sinuss ir pozitīvs, apakšējā — negatīvs;
+- labajā pusē kosinuss ir pozitīvs, kreisajā — negatīvs;
+- ne sinuss, ne kosinuss nevar būt lielāks par 1 vai mazāks par $-1$, jo rādiuss ir 1.

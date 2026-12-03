@@ -1,0 +1,184 @@
+{
+  "id": "vienibas-rinkis",
+  "title": "Sinuss un kosinuss uz vienības riņķa",
+  "exercises": [
+    {
+      "id": "t1",
+      "skillId": "vienibas-rinkis",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\sin 30^\\circ$.",
+      "answer": "1/2",
+      "wrongAnswers": [
+        {
+          "value": "sqrt(3)/2",
+          "misconception": "swap-sin-cos"
+        }
+      ],
+      "hint": "$30^\\circ$ ir pirmajā ceturksnī. Sinuss ir y koordināta — cik augstu ir punkts?",
+      "solution": [
+        "$30^\\circ$ leņķis ir pirmajā ceturksnī, tur sinuss ir pozitīvs.",
+        "No trijstūra $30^\\circ$–$60^\\circ$–$90^\\circ$ (hipotenūza 1): katete pretī $30^\\circ$ ir $\\frac{1}{2}$.",
+        "$\\sin 30^\\circ = \\frac{1}{2}$"
+      ]
+    },
+    {
+      "id": "t2",
+      "skillId": "vienibas-rinkis",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\cos 180^\\circ$.",
+      "answer": "-1",
+      "wrongAnswers": [
+        {
+          "value": "1",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "value": "0",
+          "misconception": "swap-sin-cos"
+        }
+      ],
+      "hint": "Pagriez punktu $(1; 0)$ par pusapli. Kur tas nonāk?",
+      "solution": [
+        "Pagriežot par $180^\\circ$, punkts $(1; 0)$ nonāk punktā $(-1; 0)$.",
+        "Kosinuss ir x koordināta: $\\cos 180^\\circ = -1$."
+      ]
+    },
+    {
+      "id": "t3",
+      "skillId": "vienibas-rinkis",
+      "type": "numeric",
+      "prompt": "Taisnleņķa trijstūrim katetes ir 3 un 4, hipotenūza 5. Leņķim $\\alpha$ pretī atrodas katete 3. Aprēķini $\\sin\\alpha$.",
+      "answer": "3/5",
+      "wrongAnswers": [
+        {
+          "value": "4/5",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "value": "3/4",
+          "misconception": "tan-instead"
+        }
+      ],
+      "hint": "$\\sin\\alpha = \\dfrac{\\text{pretkatete}}{\\text{hipotenūza}}$.",
+      "solution": [
+        "Pretkatete leņķim $\\alpha$ ir 3, hipotenūza ir 5.",
+        "$\\sin\\alpha = \\dfrac{3}{5}$"
+      ]
+    },
+    {
+      "id": "t4",
+      "skillId": "vienibas-rinkis",
+      "type": "choice",
+      "prompt": "Kādas ir vienības riņķa punkta koordinātas, ja leņķis ir $90^\\circ$?",
+      "answer": "b",
+      "choices": [
+        {
+          "id": "a",
+          "label": "$(1; 0)$",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "id": "b",
+          "label": "$(0; 1)$"
+        },
+        {
+          "id": "c",
+          "label": "$(0; -1)$",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "d",
+          "label": "$(1; 1)$",
+          "misconception": "unit-circle-radius"
+        }
+      ],
+      "hint": "Sāc punktā $(1; 0)$ un pagriez to par ceturtdaļu apļa pretēji pulksteņrādītājam.",
+      "solution": [
+        "Pagriežot par $90^\\circ$, punkts nonāk y ass augšpusē.",
+        "Tā koordinātas: $x = \\cos 90^\\circ = 0$, $y = \\sin 90^\\circ = 1$.",
+        "Atbilde: $(0; 1)$."
+      ]
+    },
+    {
+      "id": "t5",
+      "skillId": "vienibas-rinkis",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\sin 150^\\circ$.",
+      "answer": "1/2",
+      "wrongAnswers": [
+        {
+          "value": "-1/2",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "value": "sqrt(3)/2",
+          "misconception": "reference-angle"
+        }
+      ],
+      "hint": "$150^\\circ$ ir II ceturksnī. Atbilstošais leņķis: $180^\\circ - 150^\\circ$.",
+      "solution": [
+        "$150^\\circ$ ir II ceturksnī, tur sinuss (y) ir pozitīvs.",
+        "Atbilstošais leņķis: $180^\\circ - 150^\\circ = 30^\\circ$.",
+        "$\\sin 150^\\circ = \\sin 30^\\circ = \\frac{1}{2}$"
+      ]
+    },
+    {
+      "id": "t6",
+      "skillId": "vienibas-rinkis",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\cos 120^\\circ$.",
+      "answer": "-1/2",
+      "wrongAnswers": [
+        {
+          "value": "1/2",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "value": "-sqrt(3)/2",
+          "misconception": "reference-angle"
+        }
+      ],
+      "hint": "$120^\\circ$ ir II ceturksnī. Kāda tur ir x koordinātas zīme?",
+      "solution": [
+        "$120^\\circ$ ir II ceturksnī, tur kosinuss (x) ir negatīvs.",
+        "Atbilstošais leņķis: $180^\\circ - 120^\\circ = 60^\\circ$, $\\cos 60^\\circ = \\frac{1}{2}$.",
+        "$\\cos 120^\\circ = -\\frac{1}{2}$"
+      ]
+    },
+    {
+      "id": "t7",
+      "skillId": "vienibas-rinkis",
+      "type": "numeric",
+      "prompt": "Zināms, ka $\\sin\\alpha=\\frac{3}{5}$ un $90^\\circ<\\alpha<180^\\circ$. Aprēķini $\\cos\\alpha$.",
+      "answer": "-4/5",
+      "wrongAnswers": [
+        {
+          "value": "4/5",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "value": "2/5",
+          "misconception": "identity-misuse"
+        }
+      ],
+      "hint": "Izmanto $\\sin^2\\alpha+\\cos^2\\alpha=1$ un atceries, kurā ceturksnī ir $\\alpha$.",
+      "solution": [
+        "$\\cos^2\\alpha = 1 - \\sin^2\\alpha = 1 - \\frac{9}{25} = \\frac{16}{25}$",
+        "$\\cos\\alpha = \\pm\\frac{4}{5}$",
+        "$\\alpha$ ir II ceturksnī, tur kosinuss ir negatīvs: $\\cos\\alpha = -\\frac{4}{5}$."
+      ]
+    },
+    {
+      "id": "t8",
+      "skillId": "vienibas-rinkis",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\sin^2 40^\\circ+\\cos^2 40^\\circ$.",
+      "answer": "1",
+      "hint": "Punkts $(\\cos\\alpha; \\sin\\alpha)$ atrodas uz riņķa ar rādiusu 1. Ko saka Pitagora teorēma?",
+      "solution": [
+        "Jebkuram leņķim $\\sin^2\\alpha+\\cos^2\\alpha=1$ (Pitagora teorēma vienības riņķī).",
+        "Tātad $\\sin^2 40^\\circ+\\cos^2 40^\\circ = 1$."
+      ]
+    }
+  ]
+}

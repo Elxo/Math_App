@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProgressView from '../components/ProgressView.tsx';
+import { lv } from '../i18n/lv';
+import { routes } from '../lib/url';
+import { getTopics, getSubtopics, getBlocks, getLearningData } from '../lib/content';
+import { getCollection } from 'astro:content';
+
+const topics = await getTopics();
+const subtopics = await getSubtopics();
+const blocks = await getBlocks();
+const data = await getLearningData();
+
+const groups = topics.map((t) => {
+  const pilot = subtopics.find((s) => s.topicId === t.id && s.status === 'pilot')!;
+  return {
+    topicId: t.id,
+    topicTitle: t.title,
+    topicUrl: routes.topic(t.id),
+    subtopic: { id: pilot.id, title: pilot.title, url: routes.subtopic(t.id, pilot.id) },
+    prereqs: t.prerequisites.map((id) => ({ id, title: blocks.find((b) => b.id === id)!.data.title, url: routes.prereq(id) })),
+    diagnosticSetId: t.diagnostic,
+    diagnosticUrl: routes.diagnostic(t.id),
+  };
+});
+
+const explanations = await getCollection('explanations');
+const styleTitles = Object.fromEntries(explanations.map((e) => [e.data.style, e.data.title]));
+---
+
+<BaseLayout title={lv.progress.title}>
+  <h1>{lv.progress.title}</h1>
+  <p class="lead">{lv.progress.lead}</p>
+  <ProgressView client:only="preact" data={data} groups={groups} styleTitles={styleTitles} />
+</BaseLayout>

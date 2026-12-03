@@ -1,0 +1,272 @@
+{
+  "id": "logaritma-definicija-variants",
+  "title": "Treniņuzdevumi (oriģināli, balstīti VIAA uzdevumos)",
+  "exercises": [
+    {
+      "id": "lv-42-1",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_{10} 0{,}001$.",
+      "answer": "-3",
+      "hint": "$0{,}001=\\frac{1}{1000}$. Kā to uzrakstīt kā 10 pakāpi?",
+      "solution": [
+        "$0{,}001=\\frac{1}{10^3}=10^{-3}$",
+        "$\\log_{10}0{,}001=-3$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "3",
+          "misconception": "negative-exponent"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-4-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-42-2",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_{\\frac12} 8$.",
+      "answer": "-3",
+      "hint": "Kādā pakāpē jākāpina $\\frac12$, lai iegūtu skaitli, kas LIELĀKS par 1?",
+      "solution": [
+        "$\\left(\\frac12\\right)^{-1}=2$, tātad $\\left(\\frac12\\right)^{-3}=2^3=8$",
+        "$\\log_{\\frac12}8=-3$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "3",
+          "misconception": "negative-exponent"
+        },
+        {
+          "value": "4",
+          "misconception": "log-as-division"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-4-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-42-3",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_{0{,}2} 25$.",
+      "answer": "-2",
+      "hint": "$0{,}2=\\frac15$.",
+      "solution": [
+        "$0{,}2=\\frac15=5^{-1}$, tātad $0{,}2^{-2}=5^2=25$",
+        "$\\log_{0{,}2}25=-2$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "2",
+          "misconception": "negative-exponent"
+        },
+        {
+          "value": "5",
+          "misconception": "log-as-division"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-4-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-42-4",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_{\\frac13} \\frac{1}{27}$.",
+      "answer": "3",
+      "hint": "Pamats un skaitlis ir abi mazāki par 1. Vai kāpinātājs būs pozitīvs vai negatīvs?",
+      "solution": [
+        "$\\left(\\frac13\\right)^3=\\frac1{27}$",
+        "$\\log_{\\frac13}\\frac1{27}=3$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "-3",
+          "misconception": "negative-exponent"
+        },
+        {
+          "value": "9",
+          "misconception": "log-as-division"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-4-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-42-5",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_{0{,}5} 1$.",
+      "answer": "0",
+      "hint": "Jebkurš skaitlis (izņemot 0) nultajā pakāpē ir...",
+      "solution": [
+        "$0{,}5^0=1$",
+        "$\\log_{0{,}5}1=0$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "1",
+          "misconception": "log-of-one"
+        },
+        {
+          "value": "0.5",
+          "misconception": "log-of-one"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-4-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-12-1",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_2 64$.",
+      "answer": "6",
+      "hint": "Reizini 2 ar sevi, līdz iegūsti 64. Cik reizes?",
+      "solution": [
+        "$2^6=64$",
+        "$\\log_2 64=6$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "32",
+          "misconception": "log-as-division"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-1-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-12-2",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_5 125$.",
+      "answer": "3",
+      "hint": "$5\\cdot5\\cdot5=?$",
+      "solution": [
+        "$5^3=125$",
+        "$\\log_5125=3$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "25",
+          "misconception": "log-as-division"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-1-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-12-3",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_7 7$.",
+      "answer": "1",
+      "hint": "Kādā pakāpē jākāpina 7, lai iegūtu 7?",
+      "solution": [
+        "$7^1=7$",
+        "$\\log_7 7=1$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "0",
+          "misconception": "log-of-one"
+        },
+        {
+          "value": "7",
+          "misconception": "log-as-power"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-1-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-12-4",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_6 36+\\log_2 16$.",
+      "answer": "6",
+      "hint": "Aprēķini katru logaritmu atsevišķi.",
+      "solution": [
+        "$\\log_636=2$, jo $6^2=36$",
+        "$\\log_216=4$, jo $2^4=16$",
+        "$2+4=6$"
+      ],
+      "skillId": "logaritma-definicija",
+      "wrongAnswers": [
+        {
+          "value": "10",
+          "misconception": "log-as-division"
+        },
+        {
+          "value": "52",
+          "misconception": "log-as-power"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-1-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "lv-12-5",
+      "type": "choice",
+      "prompt": "Kurš skaitlis ir lielāks: $\\log_2 32$ vai $\\log_3 27$?",
+      "answer": "a",
+      "hint": "Aprēķini abus logaritmus.",
+      "solution": [
+        "$\\log_232=5$, jo $2^5=32$",
+        "$\\log_327=3$, jo $3^3=27$",
+        "$5>3$, tātad lielāks ir $\\log_232$."
+      ],
+      "skillId": "logaritma-definicija",
+      "choices": [
+        {
+          "id": "a",
+          "label": "$\\log_2 32$"
+        },
+        {
+          "id": "b",
+          "label": "$\\log_3 27$",
+          "misconception": "log-as-power"
+        },
+        {
+          "id": "c",
+          "label": "Abi ir vienādi",
+          "misconception": "log-as-division"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-1-2",
+        "origin": "original",
+        "reviewed": false
+      }
+    }
+  ]
+}

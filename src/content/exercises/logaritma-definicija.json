@@ -1,0 +1,177 @@
+{
+  "id": "logaritma-definicija",
+  "title": "Logaritma definīcija",
+  "exercises": [
+    {
+      "id": "l1",
+      "skillId": "logaritma-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_2 8$.",
+      "answer": "3",
+      "wrongAnswers": [
+        {
+          "value": "4",
+          "misconception": "log-as-division"
+        },
+        {
+          "value": "256",
+          "misconception": "log-as-power"
+        }
+      ],
+      "hint": "Kādā pakāpē jākāpina 2, lai iegūtu 8?",
+      "solution": [
+        "$8 = 2 \\cdot 2 \\cdot 2 = 2^3$",
+        "Tātad $\\log_2 8 = 3$."
+      ]
+    },
+    {
+      "id": "l2",
+      "skillId": "logaritma-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_3 81$.",
+      "answer": "4",
+      "wrongAnswers": [
+        {
+          "value": "27",
+          "misconception": "log-as-division"
+        }
+      ],
+      "hint": "Raksti 81 kā skaitļa 3 pakāpi.",
+      "solution": [
+        "$81 = 3 \\cdot 3 \\cdot 3 \\cdot 3 = 3^4$",
+        "Tātad $\\log_3 81 = 4$."
+      ]
+    },
+    {
+      "id": "l3",
+      "skillId": "logaritma-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_5 1$.",
+      "answer": "0",
+      "wrongAnswers": [
+        {
+          "value": "1",
+          "misconception": "log-of-one"
+        },
+        {
+          "value": "5",
+          "misconception": "log-of-one"
+        }
+      ],
+      "hint": "Kādā pakāpē jākāpina 5, lai iegūtu 1?",
+      "solution": [
+        "Jebkurš skaitlis (izņemot 0) nultajā pakāpē ir 1: $5^0 = 1$.",
+        "Tātad $\\log_5 1 = 0$."
+      ]
+    },
+    {
+      "id": "l4",
+      "skillId": "logaritma-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_{10} 0{,}01$.",
+      "answer": "-2",
+      "wrongAnswers": [
+        {
+          "value": "2",
+          "misconception": "negative-exponent"
+        }
+      ],
+      "hint": "$0{,}01 = \\frac{1}{100}$. Kā ar 10 pakāpi pierakstīt skaitli, kas mazāks par 1?",
+      "solution": [
+        "$0{,}01 = \\frac{1}{100} = \\frac{1}{10^2} = 10^{-2}$",
+        "Tātad $\\log_{10} 0{,}01 = -2$."
+      ]
+    },
+    {
+      "id": "l5",
+      "skillId": "logaritma-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_4 2$.",
+      "answer": "1/2",
+      "wrongAnswers": [
+        {
+          "value": "2",
+          "misconception": "base-argument-swap"
+        }
+      ],
+      "hint": "Kādā pakāpē jākāpina 4, lai iegūtu 2? Atceries, ka $\\sqrt{4} = 2$.",
+      "solution": [
+        "$2 = \\sqrt{4} = 4^{\\frac{1}{2}}$",
+        "Tātad $\\log_4 2 = \\frac{1}{2}$."
+      ]
+    },
+    {
+      "id": "l6",
+      "skillId": "logaritma-definicija",
+      "type": "choice",
+      "prompt": "Kurš pieraksts atbilst vienādībai $2^5=32$?",
+      "answer": "a",
+      "choices": [
+        {
+          "id": "a",
+          "label": "$\\log_2 32=5$"
+        },
+        {
+          "id": "b",
+          "label": "$\\log_5 32=2$",
+          "misconception": "base-argument-swap"
+        },
+        {
+          "id": "c",
+          "label": "$\\log_{32} 2=5$",
+          "misconception": "base-argument-swap"
+        },
+        {
+          "id": "d",
+          "label": "$\\log_2 5=32$",
+          "misconception": "log-as-power"
+        }
+      ],
+      "hint": "$a^c = b \\;\\Leftrightarrow\\; \\log_a b = c$. Kas šeit ir pamats, kas — kāpinātājs?",
+      "solution": [
+        "Pamats $a = 2$, kāpinātājs $c = 5$, rezultāts $b = 32$.",
+        "$a^c = b \\;\\Leftrightarrow\\; \\log_a b = c$, tātad $\\log_2 32 = 5$."
+      ]
+    },
+    {
+      "id": "l7",
+      "skillId": "logaritma-definicija",
+      "type": "numeric",
+      "prompt": "Atrisini vienādojumu $\\log_3 x=2$.",
+      "answer": "9",
+      "wrongAnswers": [
+        {
+          "value": "6",
+          "misconception": "log-as-division"
+        },
+        {
+          "value": "8",
+          "misconception": "log-as-power"
+        }
+      ],
+      "hint": "Pārraksti vienādojumu kā pakāpi: $\\log_a b = c \\;\\Leftrightarrow\\; a^c = b$.",
+      "solution": [
+        "$\\log_3 x = 2 \\;\\Leftrightarrow\\; x = 3^2$",
+        "$x = 9$"
+      ]
+    },
+    {
+      "id": "l8",
+      "skillId": "logaritma-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\log_2 \\frac{1}{8}$.",
+      "answer": "-3",
+      "wrongAnswers": [
+        {
+          "value": "3",
+          "misconception": "negative-exponent"
+        }
+      ],
+      "hint": "$\\frac{1}{8}$ ir mazāks par 1, tātad kāpinātājs būs negatīvs.",
+      "solution": [
+        "$\\frac{1}{8} = \\frac{1}{2^3} = 2^{-3}$",
+        "Tātad $\\log_2 \\frac{1}{8} = -3$."
+      ]
+    }
+  ]
+}

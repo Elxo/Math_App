@@ -1,0 +1,162 @@
+{
+  "id": "klasiska-varbutiba",
+  "title": "Klasiskā varbūtība",
+  "exercises": [
+    {
+      "id": "p1",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "Met vienu metamo kauliņu. Kāda ir varbūtība, ka uzkritīs pāra skaitlis?",
+      "answer": "1/2",
+      "wrongAnswers": [
+        {
+          "value": "3",
+          "misconception": "count-not-probability"
+        }
+      ],
+      "hint": "Cik pavisam ir iznākumu? Cik no tiem ir pāra skaitļi?",
+      "solution": [
+        "Visi iznākumi: 1, 2, 3, 4, 5, 6 — $n = 6$.",
+        "Labvēlīgie: 2, 4, 6 — $m = 3$.",
+        "$P = \\frac{3}{6} = \\frac{1}{2}$"
+      ]
+    },
+    {
+      "id": "p2",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "Maisā ir 3 sarkanas un 5 zilas bumbiņas. Nejauši izvelk vienu. Kāda ir varbūtība, ka tā ir sarkana?",
+      "answer": "3/8",
+      "wrongAnswers": [
+        {
+          "value": "3/5",
+          "misconception": "ratio-not-total"
+        }
+      ],
+      "hint": "Saucējā jābūt visām bumbiņām kopā.",
+      "solution": [
+        "Visas bumbiņas: $n = 3 + 5 = 8$.",
+        "Sarkanās: $m = 3$.",
+        "$P = \\frac{3}{8}$"
+      ]
+    },
+    {
+      "id": "p3",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "Met divas monētas. Kāda ir varbūtība, ka uzkritīs vismaz viens ģerbonis?",
+      "answer": "3/4",
+      "wrongAnswers": [
+        {
+          "value": "2/3",
+          "misconception": "unordered-outcomes"
+        },
+        {
+          "value": "1/2",
+          "misconception": "unordered-outcomes"
+        }
+      ],
+      "hint": "Izraksti visus iznākumus, ņemot vērā, kura monēta ir pirmā: ĢĢ, ĢC, …",
+      "solution": [
+        "Visi iznākumi: ĢĢ, ĢC, CĢ, CC — $n = 4$.",
+        "Vismaz viens ģerbonis: ĢĢ, ĢC, CĢ — $m = 3$.",
+        "$P = \\frac{3}{4}$"
+      ]
+    },
+    {
+      "id": "p4",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "Met divus metamos kauliņus. Kāda ir varbūtība, ka punktu summa būs 7?",
+      "answer": "1/6",
+      "wrongAnswers": [
+        {
+          "value": "1/11",
+          "misconception": "unordered-outcomes"
+        }
+      ],
+      "hint": "Uzzīmē $6 \\times 6$ tabulu. Summas no 2 līdz 12 nav vienlīdz iespējamas!",
+      "solution": [
+        "Visi iznākumi: $n = 6 \\cdot 6 = 36$.",
+        "Summa 7: (1;6), (2;5), (3;4), (4;3), (5;2), (6;1) — $m = 6$.",
+        "$P = \\frac{6}{36} = \\frac{1}{6}$"
+      ]
+    },
+    {
+      "id": "p5",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "No 52 kāršu kavas nejauši izvelk vienu kārti. Kāda ir varbūtība, ka tas ir dūzis?",
+      "answer": "1/13",
+      "wrongAnswers": [
+        {
+          "value": "1/52",
+          "misconception": "count-favourable"
+        }
+      ],
+      "hint": "Cik dūžu ir kavā? (Katrā mastā pa vienam.)",
+      "solution": [
+        "Visi iznākumi: $n = 52$.",
+        "Dūži: pa vienam katrā no 4 mastiem — $m = 4$.",
+        "$P = \\frac{4}{52} = \\frac{1}{13}$"
+      ]
+    },
+    {
+      "id": "p6",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "Met vienu metamo kauliņu. Kāda ir varbūtība, ka **neuzkritīs** 6?",
+      "answer": "5/6",
+      "wrongAnswers": [
+        {
+          "value": "1/6",
+          "misconception": "complement"
+        }
+      ],
+      "hint": "Labvēlīgi ir visi iznākumi, izņemot 6.",
+      "solution": [
+        "Visi iznākumi: $n = 6$.",
+        "Labvēlīgie (nav 6): 1, 2, 3, 4, 5 — $m = 5$.",
+        "$P = \\frac{5}{6}$ (jeb $1 - \\frac{1}{6}$)."
+      ]
+    },
+    {
+      "id": "p7",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "Klasē ir 12 meitenes un 18 zēni. Nejauši izvēlas vienu skolēnu. Kāda ir varbūtība, ka tā ir meitene?",
+      "answer": "2/5",
+      "wrongAnswers": [
+        {
+          "value": "2/3",
+          "misconception": "ratio-not-total"
+        }
+      ],
+      "hint": "Cik skolēnu ir klasē pavisam?",
+      "solution": [
+        "Visi skolēni: $n = 12 + 18 = 30$.",
+        "Meitenes: $m = 12$.",
+        "$P = \\frac{12}{30} = \\frac{2}{5}$"
+      ]
+    },
+    {
+      "id": "p8",
+      "skillId": "klasiska-varbutiba",
+      "type": "numeric",
+      "prompt": "Met vienu metamo kauliņu. Kāda ir varbūtība, ka uzkritīs skaitlis, kas lielāks par 4?",
+      "answer": "1/3",
+      "wrongAnswers": [
+        {
+          "value": "1/2",
+          "misconception": "count-favourable"
+        }
+      ],
+      "hint": "Kuri skaitļi ir **lielāki** par 4? (Pats 4 neskaitās.)",
+      "solution": [
+        "Visi iznākumi: $n = 6$.",
+        "Lielāki par 4: 5, 6 — $m = 2$.",
+        "$P = \\frac{2}{6} = \\frac{1}{3}$"
+      ]
+    }
+  ]
+}

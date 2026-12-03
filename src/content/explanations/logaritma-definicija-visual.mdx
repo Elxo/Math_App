@@ -1,0 +1,25 @@
+---
+subtopicId: logaritma-definicija
+style: visual
+title: Vizuāli
+reviewed: false
+---
+import LogBridge from '../../components/LogBridge.astro';
+
+Pakāpe un logaritms ir **viena un tā pati vienādība**, tikai pierakstīta divos veidos. Krāsas parāda, kur katrs skaitlis „pārceļo”:
+
+<LogBridge />
+
+- **Pamats** $a$ paliek lejā gan pakāpē, gan logaritmā.
+- **Rezultāts** $b$ (tas, ko iegūst, kāpinot) nonāk zem logaritma.
+- **Kāpinātājs** $c$ kļūst par logaritma vērtību — tieši to logaritms „atrod”.
+
+Piemēri:
+
+<LogBridge a="2" c="3" b="8" />
+
+<LogBridge a="10" c="-2" b="0{,}01" />
+
+<LogBridge a="5" c="0" b="1" />
+
+> Logaritms atbild uz jautājumu: **kurš kāpinātājs?** Ja atbilde tev sanāk milzīga (piemēram, 256 skaitlim $\log_2 8$), visticamāk, tu kāpināji, nevis meklēji kāpinātāju.

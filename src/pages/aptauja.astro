@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { config } from '../config';
+import { lv } from '../i18n/lv';
+import { parseSurveyQuestions } from '../lib/survey';
+import surveyMd from '../../docs/survey-questions.md?raw';
+
+const url = config.surveyUrl;
+const questions = url ? [] : parseSurveyQuestions(surveyMd);
+---
+
+<BaseLayout title={lv.survey.title}>
+  <h1>{lv.survey.title}</h1>
+  <p class="lead">{lv.survey.lead}</p>
+  <p class="small muted">{lv.survey.notice}</p>
+  {
+    url ? (
+      <>
+        <p class="small">
+          {lv.survey.fallback}{' '}
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {lv.survey.openForm}
+          </a>
+        </p>
+        <iframe class="survey-frame" src={url} title={lv.survey.iframeTitle} loading="lazy" />
+      </>
+    ) : (
+      <section class="card survey-preview" aria-labelledby="survey-preview-h">
+        <h2 id="survey-preview-h">{lv.survey.previewHeading}</h2>
+        <p class="small muted">{lv.survey.previewLead}</p>
+        <ol class="survey-questions">
+          {questions.map((q) => (
+            <li>
+              <p class="sq-question">
+                <span class="sq-n" aria-hidden="true">
+                  {q.n}
+                </span>
+                {q.question}
+              </p>
+              {q.details && <p class="sq-details">{q.details}</p>}
+              {q.consent && (
+                <p class="sq-consent">
+                  <span class="sq-box" aria-hidden="true" />
+                  {q.consent}
+                </p>
+              )}
+              {q.kind && <span class="chip chip-muted">{q.kind}</span>}
+            </li>
+          ))}
+        </ol>
+        <div class="btn-row">
+          <button type="button" class="btn" disabled aria-describedby="survey-soon">
+            {lv.survey.openFormShort}
+          </button>
+          <span id="survey-soon" class="small muted">
+            {lv.survey.notConfigured}
+          </span>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .survey-questions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .survey-questions li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .survey-questions li:last-child {
+    border-bottom: 0;
+  }
+  .sq-question {
+    font-weight: 700;
+    margin: 0 0 4px;
+    display: flex;
+    gap: 8px;
+  }
+  .sq-n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+  .sq-details,
+  .sq-consent {
+    margin: 0 0 6px 2.1em;
+    color: var(--muted);
+  }
+  .sq-consent {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .sq-box {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+    border: 2px solid var(--border-strong);
+    border-radius: 4px;
+  }
+  .survey-questions .chip {
+    margin-left: 2.1em;
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { config } from '../config';
+import { lv } from '../i18n/lv';
+import { routes } from '../lib/url';
+import { themeCss, themeBootScript, themeColor } from '../styles/theme';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Topic id used for the accent colour. */
+  accent?: string;
+  /** True if any content on the page has `reviewed: false`. */
+  draft?: boolean;
+}
+
+const { title, description = lv.landing.lead, accent, draft = false } = Astro.props;
+const fullTitle = title === config.siteName ? title : `${title} — ${config.siteName}`;
+const path = Astro.url.pathname;
+const navItems = [
+  { href: routes.home(), label: lv.nav.topics, match: (p: string) => p === routes.home() || p.startsWith(routes.home() + 'temas/') },
+  { href: routes.progress(), label: lv.nav.progress, match: (p: string) => p.startsWith(routes.progress()) },
+  { href: routes.survey(), label: lv.nav.survey, match: (p: string) => p.startsWith(routes.survey()) },
+];
+const showDraft = import.meta.env.DEV && draft;
+const analytics = config.analytics.enabled && config.analytics.goatcounterCode;
+---
+
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeColor.light} />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeColor.dark} />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Apply a stored theme before first paint (no flash), then the theme tokens. -->
+    <script is:inline set:html={themeBootScript} />
+    <style is:inline set:html={themeCss()} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <title>{fullTitle}</title>
+    {
+      analytics && (
+        <script
+          is:inline
+          async
+          data-goatcounter={`https://${config.analytics.goatcounterCode}.goatcounter.com/count`}
+          src="https://gc.zgo.at/count.js"
+        />
+      )
+    }
+  </head>
+  <body data-accent={accent}>
+    <a class="skip-link" href="#main">{lv.nav.skip}</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href={routes.home()}>{config.siteName}</a>
+        <nav class="site-nav" aria-label={lv.nav.mainNav}>
+          <ul>
+            {
+              navItems.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.match(path) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </div>
+    </header>
+    <main id="main" class="container">
+      {showDraft && <p class="banner banner-draft" role="note">{lv.draftBanner}</p>}
+      <p class="banner banner-info" id="storage-notice" role="status" hidden>{lv.storageNotice}</p>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>{lv.footer.text}</p>
+        <p><a href={routes.about()}>{lv.footer.about}</a></p>
+      </div>
+    </footer>
+    <script>
+      import { isPersistent } from '../lib/storage';
+      if (!isPersistent()) {
+        document.getElementById('storage-notice')?.removeAttribute('hidden');
+      }
+    </script>
+  </body>
+</html>

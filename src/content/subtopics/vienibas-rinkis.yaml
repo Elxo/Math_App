@@ -1,0 +1,9 @@
+id: vienibas-rinkis
+topicId: trigonometrija
+title: Sinuss un kosinuss uz vienības riņķa
+status: pilot
+prerequisites: [pitagora-teorema, koordinatu-plakne, specialie-trijsturi, trijsturis-sin-cos-tg]
+videoKey: trig-pilot
+explanations: [vienibas-rinkis-visual, vienibas-rinkis-step-by-step, vienibas-rinkis-example]
+exerciseSet: vienibas-rinkis
+practiceSet: vienibas-rinkis-variants

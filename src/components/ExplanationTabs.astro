@@ -1,0 +1,204 @@
+---
+/**
+ * Three explanation tabs (visual / step-by-step / example) with "did this help?"
+ * feedback. Remembers the last tab per subtopic. Other components can switch the tab
+ * with: window.dispatchEvent(new CustomEvent('msk:show-explanation', { detail: { style } })).
+ */
+import { render, type CollectionEntry } from 'astro:content';
+import { lv } from '../i18n/lv';
+
+interface Props {
+  subtopicId: string;
+  explanations: CollectionEntry<'explanations'>[];
+}
+
+const { subtopicId, explanations } = Astro.props;
+const panels = await Promise.all(
+  explanations.map(async (e) => ({ id: e.id, style: e.data.style, title: e.data.title, Content: (await render(e)).Content })),
+);
+---
+
+<div class="tabs" data-tabs data-subtopic={subtopicId}>
+  <div class="tablist" role="tablist" aria-label={lv.tabs.label}>
+    {
+      panels.map((p, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${p.id}`}
+          aria-controls={`panel-${p.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-style={p.style}
+          data-title={p.title}
+        >
+          {p.title}
+        </button>
+      ))
+    }
+  </div>
+  {
+    panels.map((p, i) => (
+      <section
+        role="tabpanel"
+        id={`panel-${p.id}`}
+        aria-labelledby={`tab-${p.id}`}
+        data-style={p.style}
+        hidden={i !== 0}
+        tabindex="0"
+        class="tabpanel prose"
+      >
+        <p.Content />
+        <div class="helped" data-helped-box>
+          <p class="helped-q">{lv.tabs.helpedQuestion}</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-small" data-helped="yes">
+              {lv.tabs.yes}
+            </button>
+            <button type="button" class="btn btn-secondary btn-small" data-helped="no">
+              {lv.tabs.no}
+            </button>
+          </div>
+          <div class="helped-msg" aria-live="polite" />
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  import { getLastTab, setLastTab, recordFeedback, type ExplanationStyle } from '../lib/storage';
+  import { lv } from '../i18n/lv';
+
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const subtopicId = root.dataset.subtopic!;
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const viewed = new Set<string>();
+
+    const select = (style: string, { focus = false, remember = true } = {}) => {
+      const index = tabs.findIndex((t) => t.dataset.style === style);
+      if (index < 0) return;
+      tabs.forEach((t, i) => {
+        const on = i === index;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      viewed.add(style);
+      if (remember) setLastTab(subtopicId, style as ExplanationStyle);
+      if (focus) tabs[index].focus();
+    };
+
+    const last = getLastTab(subtopicId);
+    select(last && tabs.some((t) => t.dataset.style === last) ? last : tabs[0].dataset.style!, { remember: false });
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab.dataset.style!));
+      tab.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next >= 0) {
+          e.preventDefault();
+          select(tabs[next].dataset.style!, { focus: true });
+        }
+      });
+    });
+
+    panels.forEach((panel) => {
+      const style = panel.dataset.style as ExplanationStyle;
+      const msg = panel.querySelector<HTMLElement>('.helped-msg')!;
+      panel.querySelectorAll<HTMLButtonElement>('[data-helped]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const helped = btn.dataset.helped === 'yes';
+          recordFeedback({ subtopicId, style, helped });
+          msg.replaceChildren();
+          const p = document.createElement('p');
+          if (helped) {
+            p.textContent = lv.tabs.thanksYes;
+            msg.append(p);
+            return;
+          }
+          const nextTab = tabs.find((t) => !viewed.has(t.dataset.style!));
+          if (!nextTab) {
+            p.textContent = lv.tabs.thanksNoAll;
+            msg.append(p);
+            return;
+          }
+          p.textContent = lv.tabs.thanksNoNext(nextTab.dataset.title!) + ' ';
+          const open = document.createElement('button');
+          open.type = 'button';
+          open.className = 'btn btn-small';
+          open.textContent = lv.tabs.tryIt;
+          open.addEventListener('click', () => {
+            select(nextTab.dataset.style!, { focus: true });
+            root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          p.append(open);
+          msg.append(p);
+        });
+      });
+    });
+
+    window.addEventListener('msk:show-explanation', (e) => {
+      const style = (e as CustomEvent<{ style: string }>).detail?.style;
+      if (!style) return;
+      select(style, { focus: true });
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+<style>
+  .tabs {
+    scroll-margin-top: 12px;
+  }
+  .tablist {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+  }
+  [role='tab'] {
+    flex: 1 1 0;
+    min-height: var(--tap);
+    padding: 8px 10px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    background: transparent;
+    font: inherit;
+    font-weight: 650;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-radius: 8px 8px 0 0;
+  }
+  [role='tab']:hover {
+    background: var(--accent-soft);
+  }
+  [role='tab'][aria-selected='true'] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: var(--surface);
+  }
+  .tabpanel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 12px 16px 16px;
+  }
+  .helped {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .helped-q {
+    font-weight: 650;
+    margin-bottom: 0;
+  }
+</style>

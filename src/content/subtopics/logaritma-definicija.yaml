@@ -1,0 +1,9 @@
+id: logaritma-definicija
+topicId: pakapes-saknes-logaritmi
+title: Logaritma definīcija un pāreja starp pierakstiem
+status: pilot
+prerequisites: [pakapes-definicija, pakapju-ipasibas, negativa-un-nulles-pakape]
+videoKey: log-pilot
+explanations: [logaritma-definicija-visual, logaritma-definicija-step-by-step, logaritma-definicija-example]
+exerciseSet: logaritma-definicija
+practiceSet: logaritma-definicija-variants

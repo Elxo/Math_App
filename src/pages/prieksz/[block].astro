@@ -1,0 +1,66 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExerciseRunner from '../../components/ExerciseRunner.tsx';
+import SkillStatus from '../../components/SkillStatus.astro';
+import { lv } from '../../i18n/lv';
+import { routes } from '../../lib/url';
+import { getBlocks, getTopics, getSubtopics, getExerciseSet, prepareExercise, getLearningData, setSource, hasUnreviewedItems } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const blocks = await getBlocks();
+  return blocks.map((block) => ({ params: { block: block.id }, props: { block } }));
+}
+
+const { block } = Astro.props as { block: CollectionEntry<'prerequisites'> };
+const { Content } = await render(block);
+const set = await getExerciseSet(block.data.checkSet);
+const exercises = set.exercises.map(prepareExercise);
+const data = await getLearningData();
+
+const topics = (await getTopics()).filter((t) => t.prerequisites.includes(block.id));
+const pilots = (await getSubtopics()).filter((s) => s.status === 'pilot' && s.prerequisites.includes(block.id));
+const usedIn = [
+  ...pilots.map((s) => ({ title: s.title, url: routes.subtopic(s.topicId, s.id) })),
+  ...topics.filter((t) => !pilots.some((s) => s.topicId === t.id)).map((t) => ({ title: t.title, url: routes.topic(t.id) })),
+];
+const accent = topics.length === 1 ? topics[0].id : undefined;
+---
+
+<BaseLayout title={block.data.title} accent={accent} draft={!block.data.reviewed || hasUnreviewedItems(set)}>
+  <p class="crumbs"><a href={topics.length === 1 ? routes.topic(topics[0].id) : routes.home()}>← {topics.length === 1 ? topics[0].title : lv.nav.topics}</a></p>
+  <h1>{block.data.title}</h1>
+  <p class="chips">
+    <span class="chip">{lv.prereq.gradeLabel} {block.data.grade}</span>
+    <SkillStatus skillId={block.id} />
+  </p>
+
+  <article class="card prose">
+    <Content />
+  </article>
+
+  <h2>{lv.prereq.checkHeading}</h2>
+  <ExerciseRunner
+    client:load
+    setId={set.id}
+    exercises={exercises}
+    data={data}
+    mode="check"
+    skillId={block.id}
+    progressUrl={routes.progress()}
+  />
+  <p class="set-source small muted">{lv.exercise.sourceLabel} {setSource(set)}</p>
+
+  {
+    usedIn.length > 0 && (
+      <p class="chips">
+        <span class="small muted">{lv.prereq.usedIn}</span>
+        {usedIn.map((u) => (
+          <a class="chip" href={u.url}>
+            {u.title}
+          </a>
+        ))}
+      </p>
+    )
+  }
+</BaseLayout>

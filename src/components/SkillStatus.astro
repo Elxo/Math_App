@@ -1,0 +1,29 @@
+---
+/** A mastery badge for one skill; filled in the browser from local progress. */
+import { lv } from '../i18n/lv';
+
+interface Props {
+  skillId: string;
+}
+const { skillId } = Astro.props;
+---
+
+<span class="badge badge-level-none" data-skill-status={skillId}>{lv.mastery.noData}</span>
+
+<script>
+  import { load } from '../lib/storage';
+  import { masteryFor, levelLabel } from '../lib/mastery';
+  import { lv } from '../i18n/lv';
+
+  const fill = () => {
+    const attempts = load().attempts;
+    document.querySelectorAll<HTMLElement>('[data-skill-status]').forEach((el) => {
+      const m = masteryFor(attempts, el.dataset.skillStatus!);
+      el.className = `badge badge-level-${m.level}`;
+      el.textContent = levelLabel(m.level);
+      el.title = m.ratio === null ? '' : lv.mastery.detail(m.correct, m.total);
+    });
+  };
+  fill();
+  window.addEventListener('msk:changed', fill);
+</script>

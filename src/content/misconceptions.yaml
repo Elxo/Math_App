@@ -1,0 +1,92 @@
+# Typical mistakes. `message` is shown after a matching wrong answer;
+# `label` completes the sentence "kļūdas bieži saistītas ar to, ka …" in recommendations.
+- id: swap-sin-cos
+  message: 'Šķiet, ka sajauci sinusu un kosinusu. Atceries: kosinuss ir punkta x koordināta (pa labi–pa kreisi), sinuss — y koordināta (augšup–lejup).'
+  label: tiek sajaukts sinuss ar kosinusu
+  suggestExplanationStyle: visual
+
+- id: quadrant-sign
+  message: 'Skaitlis ir pareizs, bet zīme — nē. Pārbaudi, kurā ceturksnī atrodas leņķis un vai tur x un y ir pozitīvi vai negatīvi.'
+  label: tiek kļūdīts zīmē atkarībā no ceturkšņa
+  suggestExplanationStyle: step_by_step
+  suggestPrerequisite: koordinatu-plakne
+
+- id: reference-angle
+  message: 'Pārbaudi atbilstošo šauro leņķi (cik tālu leņķis ir no x ass) un tā vērtību — šķiet, paņēmi cita speciālā leņķa vērtību.'
+  label: tiek paņemts nepareizs atbilstošais leņķis vai speciālā leņķa vērtība
+  suggestExplanationStyle: step_by_step
+  suggestPrerequisite: specialie-trijsturi
+
+- id: tan-instead
+  message: 'Tu izdalīji pretkateti ar piekateti — tā ir tangensa definīcija. Sinuss ir pretkatete dalīta ar hipotenūzu.'
+  label: sinusa vietā tiek aprēķināts tangenss
+  suggestExplanationStyle: step_by_step
+
+- id: unit-circle-radius
+  message: 'Punktam jāatrodas uz riņķa ar rādiusu 1, tātad attālumam līdz centram jābūt 1. Punkts (1; 1) ir tālāk par 1.'
+  label: tiek aizmirsts, ka vienības riņķa rādiuss ir 1
+  suggestExplanationStyle: visual
+  suggestPrerequisite: pitagora-teorema
+
+- id: identity-misuse
+  message: 'Sinusu un kosinusu nevar vienkārši atņemt vienu no otra. Izmanto $\sin^2\alpha+\cos^2\alpha=1$ un neaizmirsti zīmi pēc ceturkšņa.'
+  label: tiek atņemtas vērtības, nevis izmantota pamatidentitāte
+  suggestExplanationStyle: step_by_step
+  suggestPrerequisite: kvadratsaknes
+
+- id: log-as-division
+  message: 'Logaritms nav dalīšana vai atņemšana. Jautā sev: „Kādā pakāpē jākāpina pamats, lai iegūtu šo skaitli?”'
+  label: logaritms tiek uztverts kā dalīšana vai atņemšana
+  suggestExplanationStyle: step_by_step
+  suggestPrerequisite: pakapes-definicija
+
+- id: log-as-power
+  message: 'Tu kāpināji skaitļus, bet logaritms prasa pretējo — atrast kāpinātāju. Atbilde ir pati pakāpe, nevis kāpināšanas rezultāts.'
+  label: kāpinātāja vietā tiek aprēķināts kāpināšanas rezultāts
+  suggestExplanationStyle: visual
+  suggestPrerequisite: pakapes-definicija
+
+- id: log-of-one
+  message: 'Jebkurš pamats nultajā pakāpē ir 1, tāpēc $\log_a 1 = 0$.'
+  label: tiek aizmirsts, ka $\log_a 1 = 0$
+  suggestExplanationStyle: step_by_step
+  suggestPrerequisite: negativa-un-nulles-pakape
+
+- id: negative-exponent
+  message: 'Pazudusi mīnusa zīme. Skaitļi, kas mazāki par 1 (piemēram, $\frac{1}{8}$ vai $0{,}01$), iegūstami ar negatīvu kāpinātāju.'
+  label: pazūd mīnuss pie negatīva kāpinātāja
+  suggestExplanationStyle: step_by_step
+  suggestPrerequisite: negativa-un-nulles-pakape
+
+- id: base-argument-swap
+  message: 'Šķiet, ka samainīji vietām logaritma pamatu un skaitli zem logaritma. Pamats ir tas, ko kāpina — mazais skaitlis lejā.'
+  label: tiek samainīti vietām logaritma pamats un skaitlis
+  suggestExplanationStyle: visual
+
+- id: count-not-probability
+  message: 'Tu saskaitīji labvēlīgos iznākumus, bet varbūtība ir daļa: labvēlīgie dalīti ar visiem. Varbūtība nekad nav lielāka par 1.'
+  label: varbūtības vietā tiek uzrakstīts iznākumu skaits
+  suggestExplanationStyle: step_by_step
+
+- id: ratio-not-total
+  message: 'Tu dalīji ar otras grupas lielumu. Saucējā jābūt visu iznākumu skaitam — visām bumbiņām vai visiem skolēniem kopā.'
+  label: dala ar otru grupu, nevis ar visu iznākumu skaitu
+  suggestExplanationStyle: visual
+  suggestPrerequisite: dalas
+
+- id: unordered-outcomes
+  message: 'Iznākumi nav vienlīdz iespējami, ja neskaiti secību. Piemēram, ĢC un CĢ ir divi dažādi iznākumi — uzzīmē tabulu.'
+  label: netiek ņemta vērā secība un iznākumi nav vienlīdz iespējami
+  suggestExplanationStyle: visual
+  suggestPrerequisite: iznakumu-uzskaitisana
+
+- id: count-favourable
+  message: 'Pārskaiti labvēlīgos iznākumus vēlreiz — izraksti tos visus vai iekrāso tabulā.'
+  label: nepareizi saskaitīti labvēlīgie iznākumi
+  suggestExplanationStyle: visual
+
+- id: complement
+  message: 'Tu aprēķināji pašu notikumu, bet jautāts bija par pretējo („neuzkritīs”). Pretējā notikuma varbūtība ir $1-P$.'
+  label: pretējā notikuma vietā tiek aprēķināts pats notikums
+  suggestExplanationStyle: step_by_step
+  suggestPrerequisite: dalas

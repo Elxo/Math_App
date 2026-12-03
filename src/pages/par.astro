@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { config } from '../config';
+import { lv } from '../i18n/lv';
+import { routes } from '../lib/url';
+---
+
+<BaseLayout title={lv.about.title}>
+  <h1>{lv.about.title}</h1>
+
+  <article class="card prose">
+    <p>
+      <strong>{config.siteName}</strong> ir pilotprojekts, ar kuru pārbaudām ideju par tiešsaistes matemātikas mācību platformu
+      12. klases skolēniem, kas gatavojas matemātikas centralizētajam eksāmenam (optimālais līmenis).
+    </p>
+    <p>Šajā pilotā ir trīs tēmas, katrā — viena pilnībā izstrādāta apakštēma. Mēs pārbaudām divas idejas:</p>
+    <ul>
+      <li><strong>Vairāki skaidrojumi</strong> vienai un tai pašai tēmai — vizuāli, soli pa solim un ar piemēru. Tu izvēlies to, kas der tev.</li>
+      <li><strong>Priekšzināšanu karte</strong> — pie katras tēmas redzams, kas no iepriekšējām klasēm jāzina, lai to saprastu.</li>
+    </ul>
+    <p>Uzdevumu pārbaude un ieteikumi ir vienkārši, caurskatāmi noteikumi — šeit netiek izmantots mākslīgais intelekts.</p>
+  </article>
+
+  <h2 id="par-autoru">Par autoru</h2>
+  <article class="card prose author">
+    <!-- PLACEHOLDER: the author will replace this section with the final text. -->
+    <div class="author-avatar" aria-hidden="true">M</div>
+    <div>
+      <p>
+        Skaidrojumus un uzdevumus veido un pārbauda <strong>matemātikas skolotājs</strong>, kurš ikdienā sagatavo skolēnus
+        centralizētajam eksāmenam.
+      </p>
+      <p class="muted small">Šis ir pagaidu teksts — pilns apraksts par autoru būs pieejams drīzumā.</p>
+    </div>
+  </article>
+
+  <h2 id="privatums">Privātums</h2>
+  <article class="card prose">
+    <ul>
+      <li><strong>Nav kontu un nav pieteikšanās.</strong> Mēs nezinām, kas tu esi.</li>
+      <li>
+        <strong>Tavs progress glabājas tikai tavā pārlūkā</strong> (localStorage). Tas netiek sūtīts uz serveri. Jebkurā brīdī vari to
+        izdzēst lapā <a href={routes.progress()}>„Mans progress”</a> ar pogu „Dzēst manus datus”.
+      </li>
+      <li>
+        <strong>Video</strong> tiek ielādēti no YouTube (youtube-nocookie.com) tikai tad, kad tu nospied atskaņošanas pogu. Līdz tam
+        lapa nesazinās ar YouTube.
+      </li>
+      <li>
+        <strong>Aptauju</strong> apstrādā ārējs formu pakalpojums, kurā tā ir izveidota. Tas, ko tu ieraksti aptaujā (arī e-pasts, ja
+        to norādi), nonāk šajā pakalpojumā un tiek izmantots tikai platformas izstrādei un — ja tam piekrīti — lai sazinātos ar tevi par
+        agrīnu piekļuvi. Tavs progress no šīs lapas aptaujai netiek pievienots.
+      </li>
+      {
+        config.analytics.enabled && (
+          <li>
+            <strong>Apmeklējumu statistika:</strong> mēs izmantojam GoatCounter, kas neizmanto sīkdatnes un nevāc personas datus.
+          </li>
+        )
+      }
+    </ul>
+  </article>
+</BaseLayout>

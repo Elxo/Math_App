@@ -1,0 +1,28 @@
+{
+  "id": "pakapes-definicija-parbaude",
+  "title": "Pārbaudi sevi",
+  "exercises": [
+    {
+      "id": "pakapes-definicija-c1",
+      "skillId": "pakapes-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $2^5$.",
+      "answer": "32",
+      "hint": "$2^5$ nozīmē 2 reizināt pašu ar sevi 5 reizes.",
+      "solution": [
+        "$2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$"
+      ]
+    },
+    {
+      "id": "pakapes-definicija-c2",
+      "skillId": "pakapes-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $(-3)^2$.",
+      "answer": "9",
+      "hint": "Iekavās ir viss skaitlis $-3$, arī mīnuss.",
+      "solution": [
+        "$(-3)^2 = (-3) \\cdot (-3) = 9$"
+      ]
+    }
+  ]
+}

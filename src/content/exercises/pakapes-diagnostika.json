@@ -1,0 +1,75 @@
+{
+  "id": "pakapes-diagnostika",
+  "title": "Pakāpju un logaritmu diagnostika",
+  "exercises": [
+    {
+      "id": "pd1",
+      "skillId": "pakapes-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $2^5$.",
+      "answer": "32",
+      "hint": "$2^5$ nozīmē 2 reizināt pašu ar sevi 5 reizes.",
+      "solution": [
+        "$2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$"
+      ]
+    },
+    {
+      "id": "pd2",
+      "skillId": "pakapes-definicija",
+      "type": "numeric",
+      "prompt": "Aprēķini $(-3)^2$.",
+      "answer": "9",
+      "hint": "Iekavās ir viss skaitlis $-3$, arī mīnuss.",
+      "solution": [
+        "$(-3)^2 = (-3) \\cdot (-3) = 9$"
+      ]
+    },
+    {
+      "id": "pd3",
+      "skillId": "pakapju-ipasibas",
+      "type": "numeric",
+      "prompt": "Aprēķini $2^3\\cdot 2^4$.",
+      "answer": "128",
+      "hint": "Reizinot pakāpes ar vienādu bāzi, kāpinātājus saskaita.",
+      "solution": [
+        "$2^3 \\cdot 2^4 = 2^{3+4} = 2^7$",
+        "$2^7 = 128$"
+      ]
+    },
+    {
+      "id": "pd4",
+      "skillId": "pakapju-ipasibas",
+      "type": "numeric",
+      "prompt": "Aprēķini $(2^3)^2$.",
+      "answer": "64",
+      "hint": "Kāpinot pakāpi, kāpinātājus sareizina.",
+      "solution": [
+        "$(2^3)^2 = 2^{3 \\cdot 2} = 2^6$",
+        "$2^6 = 64$"
+      ]
+    },
+    {
+      "id": "pd5",
+      "skillId": "negativa-un-nulles-pakape",
+      "type": "numeric",
+      "prompt": "Aprēķini $3^{-2}$.",
+      "answer": "1/9",
+      "hint": "$a^{-n} = \\frac{1}{a^n}$",
+      "solution": [
+        "$3^{-2} = \\frac{1}{3^2} = \\frac{1}{9}$"
+      ]
+    },
+    {
+      "id": "pd6",
+      "skillId": "negativa-un-nulles-pakape",
+      "type": "numeric",
+      "prompt": "Aprēķini $10^0$.",
+      "answer": "1",
+      "hint": "Jebkurš skaitlis (izņemot 0) nultajā pakāpē ir …?",
+      "solution": [
+        "$a^0 = 1$, ja $a \\neq 0$.",
+        "$10^0 = 1$"
+      ]
+    }
+  ]
+}

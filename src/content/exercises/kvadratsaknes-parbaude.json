@@ -1,0 +1,31 @@
+{
+  "id": "kvadratsaknes-parbaude",
+  "title": "Pārbaudi sevi",
+  "exercises": [
+    {
+      "id": "kvadratsaknes-c1",
+      "skillId": "kvadratsaknes",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\sqrt{1-\\left(\\frac{3}{5}\\right)^2}$.",
+      "answer": "4/5",
+      "hint": "Vispirms aprēķini kvadrātu un starpību zem saknes.",
+      "solution": [
+        "$\\left(\\frac{3}{5}\\right)^2 = \\frac{9}{25}$",
+        "$1 - \\frac{9}{25} = \\frac{16}{25}$",
+        "$\\sqrt{\\frac{16}{25}} = \\frac{4}{5}$"
+      ]
+    },
+    {
+      "id": "kvadratsaknes-c2",
+      "skillId": "kvadratsaknes",
+      "type": "expression",
+      "prompt": "Vienkāršo $\\frac{\\sqrt{12}}{2}$.",
+      "answer": "sqrt(3)",
+      "hint": "$12 = 4 \\cdot 3$, un $\\sqrt{4} = 2$.",
+      "solution": [
+        "$\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}$",
+        "$\\frac{2\\sqrt{3}}{2} = \\sqrt{3}$"
+      ]
+    }
+  ]
+}

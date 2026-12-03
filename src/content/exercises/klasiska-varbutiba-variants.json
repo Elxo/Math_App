@@ -1,0 +1,454 @@
+{
+  "id": "klasiska-varbutiba-variants",
+  "title": "Treniņuzdevumi (oriģināli, balstīti VIAA uzdevumos)",
+  "exercises": [
+    {
+      "id": "pv-30-1",
+      "type": "numeric",
+      "prompt": "Pulciņā ir 8 skolēni. Notikums A – vismaz diviem skolēniem dzimšanas diena šogad ir vienā un tajā pašā nedēļas dienā. Nosaki $P(A)$.",
+      "answer": "1",
+      "hint": "Cik ir nedēļas dienu? Vai 8 skolēni var visi būt dažādās dienās?",
+      "solution": [
+        "Nedēļā ir 7 dienas, skolēni ir 8.",
+        "Pat ja pirmie 7 ir dažādās dienās, astotajam jāsakrīt ar kādu.",
+        "Notikums ir drošs: $P(A)=1$."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "8/7",
+          "misconception": "count-not-probability"
+        },
+        {
+          "value": "1/7",
+          "misconception": "count-favourable"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-30",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-30-2",
+      "type": "numeric",
+      "prompt": "Met vienu metamo kauliņu. Kāda ir varbūtība, ka uzkritīs skaitlis, kas mazāks par 7?",
+      "answer": "1",
+      "hint": "Kuri skaitļi vispār var uzkrist?",
+      "solution": [
+        "Visi iznākumi: 1, 2, 3, 4, 5, 6 ($n=6$). Visi ir mazāki par 7 ($m=6$).",
+        "$P=\\frac66=1$ — drošs notikums."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "6/7",
+          "misconception": "count-favourable"
+        },
+        {
+          "value": "6",
+          "misconception": "count-not-probability"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-30",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-30-3",
+      "type": "numeric",
+      "prompt": "Met vienu metamo kauliņu. Kāda ir varbūtība, ka uzkritīs 7?",
+      "answer": "0",
+      "hint": "Vai uz kauliņa ir skaitlis 7?",
+      "solution": [
+        "Labvēlīgo iznākumu nav ($m=0$).",
+        "$P=\\frac06=0$ — neiespējams notikums."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "1/7",
+          "misconception": "count-favourable"
+        },
+        {
+          "value": "1/6",
+          "misconception": "count-favourable"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-30",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-30-4",
+      "type": "choice",
+      "prompt": "Pulciņā ir 6 skolēni. Notikums B – vismaz diviem skolēniem dzimšanas diena šogad ir vienā un tajā pašā nedēļas dienā. Vai notikums B ir drošs?",
+      "answer": "b",
+      "hint": "Salīdzini skolēnu skaitu ar nedēļas dienu skaitu.",
+      "solution": [
+        "6 skolēni var būt 6 dažādās no 7 dienām, tāpēc sakritība nav garantēta.",
+        "Notikums nav drošs."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Jā, $P(B)=1$",
+          "misconception": "count-favourable"
+        },
+        {
+          "id": "b",
+          "label": "Nē, visiem 6 dzimšanas dienas var būt dažādās nedēļas dienās"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-30",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-33-1",
+      "type": "numeric",
+      "prompt": "Šaha pulciņā 15 skolēni spēlē šahu, 10 – dambreti, un 5 no viņiem spēlē abas spēles. Katrs pulciņa dalībnieks spēlē vismaz vienu spēli. Kāda ir varbūtība, ka nejauši izvēlēts dalībnieks spēlē tikai šahu?",
+      "answer": "1/2",
+      "hint": "Uzzīmē divus apļus, kas pārklājas. Kopīgajā daļā ir 5.",
+      "solution": [
+        "Tikai šahs: $15-5=10$.",
+        "Kopā dalībnieku: $15+10-5=20$ (5 skaitīti divreiz).",
+        "$P=\\frac{10}{20}=\\frac12$"
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "3/5",
+          "misconception": "ratio-not-total"
+        },
+        {
+          "value": "3/4",
+          "misconception": "count-favourable"
+        },
+        {
+          "value": "2/5",
+          "misconception": "ratio-not-total"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-33",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-33-2",
+      "type": "numeric",
+      "prompt": "Aptaujāja 25 cilvēkus. 18 no viņiem lasa ziņas telefonā, 16 – datorā. Katrs lasa vismaz vienā ierīcē. Kāda ir varbūtība, ka nejauši izvēlēts aptaujātais lasa ziņas abās ierīcēs?",
+      "answer": "9/25",
+      "hint": "18 + 16 ir vairāk nekā 25. Cik cilvēku ir saskaitīti divreiz?",
+      "solution": [
+        "$18+16=34$, bet cilvēku ir 25.",
+        "Divreiz saskaitīti (abās ierīcēs): $34-25=9$.",
+        "$P=\\frac{9}{25}$"
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "16/25",
+          "misconception": "count-favourable"
+        },
+        {
+          "value": "18/25",
+          "misconception": "count-favourable"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-33",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-33-3",
+      "type": "numeric",
+      "prompt": "Klasē ir 28 skolēni. 12 skolēni apmeklē basketbolu, 9 – kori, un 3 skolēni apmeklē abus. Kāda ir varbūtība, ka nejauši izvēlēts skolēns neapmeklē ne basketbolu, ne kori?",
+      "answer": "5/14",
+      "hint": "Vispirms atrodi, cik skolēnu apmeklē vismaz vienu nodarbību.",
+      "solution": [
+        "Vismaz vienu apmeklē: $12+9-3=18$.",
+        "Nevienu: $28-18=10$.",
+        "$P=\\frac{10}{28}=\\frac{5}{14}$"
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "7/28",
+          "misconception": "count-favourable"
+        },
+        {
+          "value": "13/28",
+          "misconception": "count-favourable"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-33",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-33-4",
+      "type": "numeric",
+      "prompt": "Tajā pašā klasē (28 skolēni; 12 basketbols, 9 koris, 3 abus) nejauši izvēlas vienu skolēnu. Kāda ir varbūtība, ka viņš apmeklē tikai kori?",
+      "answer": "3/14",
+      "hint": "No kora dalībniekiem atņem tos, kas iet arī uz basketbolu.",
+      "solution": [
+        "Tikai koris: $9-3=6$.",
+        "$P=\\frac{6}{28}=\\frac{3}{14}$"
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "9/28",
+          "misconception": "count-favourable"
+        },
+        {
+          "value": "6/18",
+          "misconception": "ratio-not-total"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-33",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-31-1",
+      "type": "choice",
+      "prompt": "Met vienu metamo kauliņu. Kurš notikums ir neiespējams?",
+      "answer": "b",
+      "hint": "Neiespējams notikums – tam nav neviena labvēlīga iznākuma.",
+      "solution": [
+        "Iznākumi: 1–6. Skaitļa, kas lielāks par 6, nav.",
+        "Neiespējams ir B ($P=0$). D ir drošs ($P=1$)."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Uzkrīt pāra skaitlis",
+          "misconception": "count-favourable"
+        },
+        {
+          "id": "b",
+          "label": "Uzkrīt skaitlis, kas lielāks par 6"
+        },
+        {
+          "id": "c",
+          "label": "Uzkrīt 1",
+          "misconception": "count-favourable"
+        },
+        {
+          "id": "d",
+          "label": "Uzkrīt skaitlis, kas mazāks par 7",
+          "misconception": "complement"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-31",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-31-2",
+      "type": "choice",
+      "prompt": "Met vienu metamo kauliņu. Kurš notikums ir drošs?",
+      "answer": "d",
+      "hint": "Drošs notikums notiek vienmēr – visi iznākumi ir labvēlīgi.",
+      "solution": [
+        "Visi iznākumi 1–6 ir mazāki par 7.",
+        "Drošs ir D ($P=1$)."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Uzkrīt pāra skaitlis",
+          "misconception": "count-favourable"
+        },
+        {
+          "id": "b",
+          "label": "Uzkrīt skaitlis, kas lielāks par 6",
+          "misconception": "complement"
+        },
+        {
+          "id": "c",
+          "label": "Uzkrīt 1",
+          "misconception": "count-favourable"
+        },
+        {
+          "id": "d",
+          "label": "Uzkrīt skaitlis, kas mazāks par 7"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-31",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-31-3",
+      "type": "choice",
+      "prompt": "Kastītē ir 2 sarkani un 2 zili zīmuļi. Nelūkojoties izņem 3 zīmuļus. Kurš notikums ir neiespējams?",
+      "answer": "a",
+      "hint": "Cik zīmuļu katrā krāsā vispār ir?",
+      "solution": [
+        "Katrā krāsā ir tikai 2 zīmuļi, bet izņem 3.",
+        "Trīs vienas krāsas zīmuļus izņemt nevar – A ir neiespējams.",
+        "B un D šeit ir pat droši notikumi."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Visi izņemtie zīmuļi ir vienā krāsā"
+        },
+        {
+          "id": "b",
+          "label": "Izņemti abu krāsu zīmuļi",
+          "misconception": "count-favourable"
+        },
+        {
+          "id": "c",
+          "label": "Izņemts vismaz viens sarkans zīmulis",
+          "misconception": "count-favourable"
+        },
+        {
+          "id": "d",
+          "label": "Kastītē palika viens zīmulis",
+          "misconception": "complement"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-31",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-32-1",
+      "type": "numeric",
+      "prompt": "Kastē ir 25 spuldzes, no kurām 4 ir bojātas. Nejauši paņem vienu spuldzi. Kāda ir varbūtība, ka tā ir derīga?",
+      "answer": "21/25",
+      "hint": "Cik spuldžu ir derīgas?",
+      "solution": [
+        "Derīgas: $25-4=21$.",
+        "$P=\\frac{21}{25}$ (jeb 84 %)."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "4/25",
+          "misconception": "complement"
+        },
+        {
+          "value": "21/4",
+          "misconception": "ratio-not-total"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-32-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-32-2",
+      "type": "numeric",
+      "prompt": "Tajā pašā kastē (25 spuldzes, 4 bojātas) nejauši paņem vienu spuldzi. Kāda ir varbūtība, ka tā ir bojāta? Atbildi kā decimāldaļu.",
+      "answer": "0.16",
+      "hint": "$\\frac{4}{25}=\\frac{?}{100}$",
+      "solution": [
+        "$P=\\frac{4}{25}=\\frac{16}{100}=0{,}16$"
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "0.84",
+          "misconception": "complement"
+        },
+        {
+          "value": "4/21",
+          "misconception": "ratio-not-total"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-32-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-32-3",
+      "type": "numeric",
+      "prompt": "Loterijā izlaistas 200 biļetes, no tām 15 ir laimīgas. Kāda ir varbūtība, ka nopirktā biļete nelaimē?",
+      "answer": "37/40",
+      "hint": "Varbūtība nelaimēt = 1 − varbūtība laimēt.",
+      "solution": [
+        "Nelaimīgās biļetes: $200-15=185$.",
+        "$P=\\frac{185}{200}=\\frac{37}{40}$ (jeb 92,5 %)."
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "3/40",
+          "misconception": "complement"
+        },
+        {
+          "value": "185/15",
+          "misconception": "ratio-not-total"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-32-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "pv-32-4",
+      "type": "numeric",
+      "prompt": "Grozā ir 12 āboli, no tiem 3 ir tārpaini. Paņem vienu ābolu – tas nav tārpains – un to apēd. Kāda ir varbūtība, ka nākamais nejauši paņemtais ābols būs tārpains?",
+      "answer": "3/11",
+      "hint": "Cik ābolu palika grozā? Cik no tiem tārpaini?",
+      "solution": [
+        "Pēc pirmā ābola grozā palika $12-1=11$ āboli.",
+        "Tārpaino joprojām ir 3 (apēstais nebija tārpains).",
+        "$P=\\frac{3}{11}$"
+      ],
+      "skillId": "klasiska-varbutiba",
+      "wrongAnswers": [
+        {
+          "value": "3/12",
+          "misconception": "count-favourable"
+        },
+        {
+          "value": "2/11",
+          "misconception": "count-favourable"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-32-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    }
+  ]
+}

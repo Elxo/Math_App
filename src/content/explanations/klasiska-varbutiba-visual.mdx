@@ -1,0 +1,25 @@
+---
+subtopicId: klasiska-varbutiba
+style: visual
+title: Vizuāli
+reviewed: false
+---
+import OutcomeGrid from '../../components/OutcomeGrid.astro';
+
+Uzzīmē **visus iespējamos iznākumus** tabulā, tad **iekrāso labvēlīgos**. Varbūtība ir iekrāsoto daļa no visiem:
+
+$$
+P = \frac{\text{iekrāsotie}}{\text{visi}} = \frac{m}{n}
+$$
+
+**Divi metamie kauliņi, summa ir 7.** Rindā — pirmā kauliņa punkti, kolonnā — otrā. Katra rūtiņa ir viens iznākums, un visi 36 ir vienlīdz iespējami.
+
+<OutcomeGrid kind="dice" rule="sum-7" />
+
+Iekrāsotās rūtiņas veido diagonāli: $m = 6$, $n = 36$, tātad $P = \frac{6}{36} = \frac{1}{6}$.
+
+**Divas monētas, vismaz viens ģerbonis.** Ģ — ģerbonis, C — cipars.
+
+<OutcomeGrid kind="coins" rule="at-least-one-heads" />
+
+Ievēro: rūtiņas ĢC un CĢ ir **divas dažādas**. Ja tās saskaitītu kā vienu, iznākumi vairs nebūtu vienlīdz iespējami un atbilde sanāktu nepareiza.

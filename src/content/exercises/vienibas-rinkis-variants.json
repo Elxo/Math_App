@@ -1,0 +1,656 @@
+{
+  "id": "vienibas-rinkis-variants",
+  "title": "Treniņuzdevumi (oriģināli, balstīti VIAA uzdevumos)",
+  "exercises": [
+    {
+      "id": "tv-20-1",
+      "type": "choice",
+      "prompt": "Kurā koordinātu ceturksnī atrodas pagrieziena leņķis $135^\\circ$?",
+      "answer": "II",
+      "hint": "Ceturkšņu robežas: $90^\\circ$, $180^\\circ$, $270^\\circ$, $360^\\circ$.",
+      "solution": [
+        "$90^\\circ < 135^\\circ < 180^\\circ$",
+        "Tātad leņķis atrodas II ceturksnī."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "I",
+          "label": "I",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "II",
+          "label": "II"
+        },
+        {
+          "id": "III",
+          "label": "III",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "IV",
+          "label": "IV"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-20",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-20-2",
+      "type": "choice",
+      "prompt": "Kurā koordinātu ceturksnī atrodas pagrieziena leņķis $220^\\circ$?",
+      "answer": "III",
+      "hint": "Salīdzini ar $180^\\circ$ un $270^\\circ$.",
+      "solution": [
+        "$180^\\circ < 220^\\circ < 270^\\circ$",
+        "Tātad III ceturksnis."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "I",
+          "label": "I"
+        },
+        {
+          "id": "II",
+          "label": "II",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "III",
+          "label": "III"
+        },
+        {
+          "id": "IV",
+          "label": "IV",
+          "misconception": "quadrant-sign"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-20",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-20-3",
+      "type": "choice",
+      "prompt": "Kurā koordinātu ceturksnī atrodas pagrieziena leņķis $-60^\\circ$?",
+      "answer": "IV",
+      "hint": "Negatīvs leņķis nozīmē griešanos pulksteņrādītāja virzienā.",
+      "solution": [
+        "No pozitīvās $x$ ass griežamies $60^\\circ$ pulksteņrādītāja virzienā — uz leju.",
+        "Tas pats punkts, kas leņķim $300^\\circ$ ($-60^\\circ + 360^\\circ$). IV ceturksnis."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "I",
+          "label": "I",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "II",
+          "label": "II",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "III",
+          "label": "III"
+        },
+        {
+          "id": "IV",
+          "label": "IV"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-20",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-20-4",
+      "type": "choice",
+      "prompt": "Kurā koordinātu ceturksnī atrodas pagrieziena leņķis $400^\\circ$?",
+      "answer": "I",
+      "hint": "Pilns apgrieziens ir $360^\\circ$. Kas paliek pāri?",
+      "solution": [
+        "$400^\\circ - 360^\\circ = 40^\\circ$",
+        "$0^\\circ < 40^\\circ < 90^\\circ$ — I ceturksnis."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "I",
+          "label": "I"
+        },
+        {
+          "id": "II",
+          "label": "II",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "III",
+          "label": "III"
+        },
+        {
+          "id": "IV",
+          "label": "IV",
+          "misconception": "quadrant-sign"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-20",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-26-1",
+      "type": "choice",
+      "prompt": "Trijstūrī $KLM$ leņķa $K$ sinuss ir $\\frac{1}{2}$. Kuras ir visas iespējamās leņķa $K$ vērtības?",
+      "answer": "c",
+      "hint": "Trijstūra leņķis ir no $0^\\circ$ līdz $180^\\circ$. Kur vēl sinuss ir pozitīvs?",
+      "solution": [
+        "$\\sin 30^\\circ = \\frac12$.",
+        "Sinuss ir pozitīvs arī II ceturksnī: $\\sin(180^\\circ-30^\\circ)=\\sin150^\\circ=\\frac12$.",
+        "$330^\\circ$ trijstūrī nevar būt. Atbilde: $30^\\circ$ vai $150^\\circ$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "a",
+          "label": "tikai $30^\\circ$",
+          "misconception": "reference-angle"
+        },
+        {
+          "id": "b",
+          "label": "tikai $60^\\circ$",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "id": "c",
+          "label": "$30^\\circ$ vai $150^\\circ$"
+        },
+        {
+          "id": "d",
+          "label": "$30^\\circ$ vai $330^\\circ$",
+          "misconception": "quadrant-sign"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-26",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-26-2",
+      "type": "choice",
+      "prompt": "Trijstūrī $PQR$ leņķa $Q$ sinuss ir $\\frac{\\sqrt3}{2}$. Kuras ir visas iespējamās leņķa $Q$ vērtības?",
+      "answer": "b",
+      "hint": "Atrodi vienu leņķi, tad izmanto $\\sin(180^\\circ-\\alpha)=\\sin\\alpha$.",
+      "solution": [
+        "$\\sin60^\\circ=\\frac{\\sqrt3}{2}$ un $\\sin120^\\circ=\\sin(180^\\circ-60^\\circ)=\\frac{\\sqrt3}{2}$.",
+        "Atbilde: $60^\\circ$ vai $120^\\circ$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "a",
+          "label": "tikai $60^\\circ$",
+          "misconception": "reference-angle"
+        },
+        {
+          "id": "b",
+          "label": "$60^\\circ$ vai $120^\\circ$"
+        },
+        {
+          "id": "c",
+          "label": "$30^\\circ$ vai $150^\\circ$",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "id": "d",
+          "label": "$60^\\circ$ vai $240^\\circ$",
+          "misconception": "quadrant-sign"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-26",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-26-3",
+      "type": "choice",
+      "prompt": "Trijstūrī $ABC$ leņķa $C$ kosinuss ir $\\frac{1}{2}$. Kuras ir visas iespējamās leņķa $C$ vērtības?",
+      "answer": "a",
+      "hint": "Kāda zīme ir kosinusam II ceturksnī?",
+      "solution": [
+        "$\\cos60^\\circ=\\frac12$.",
+        "II ceturksnī kosinuss ir negatīvs: $\\cos120^\\circ=-\\frac12$.",
+        "Tāpēc atšķirībā no sinusa ir tikai viena iespēja: $60^\\circ$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "a",
+          "label": "tikai $60^\\circ$"
+        },
+        {
+          "id": "b",
+          "label": "$60^\\circ$ vai $120^\\circ$",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "c",
+          "label": "$30^\\circ$ vai $150^\\circ$",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "id": "d",
+          "label": "tikai $30^\\circ$",
+          "misconception": "swap-sin-cos"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-26",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-26-4",
+      "type": "numeric",
+      "prompt": "Trijstūrī $DEF$ leņķa $E$ sinuss ir $1$. Cik grādu ir leņķis $E$?",
+      "answer": "90",
+      "hint": "Kurā vienības riņķa punktā $y$ koordināta ir 1?",
+      "solution": [
+        "Uz vienības riņķa $y=1$ ir tikai punktā $(0;1)$, t. i., leņķim $90^\\circ$.",
+        "$\\sin(180^\\circ-90^\\circ)$ dod to pašu leņķi, tāpēc atbilde ir viena: $90^\\circ$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "0",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "value": "180",
+          "misconception": "quadrant-sign"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2026-26",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-24-1",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\sin^2 17^\\circ+\\cos^2 17^\\circ$.",
+      "answer": "1",
+      "hint": "Punkts $(\\cos\\alpha;\\sin\\alpha)$ atrodas uz riņķa ar rādiusu 1.",
+      "solution": [
+        "Pitagora teorēma vienības riņķī: $\\cos^2\\alpha+\\sin^2\\alpha=1^2$.",
+        "Tāpēc $\\sin^2 17^\\circ+\\cos^2 17^\\circ=1$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "0",
+          "misconception": "identity-misuse"
+        },
+        {
+          "value": "2",
+          "misconception": "identity-misuse"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-24",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-24-2",
+      "type": "numeric",
+      "prompt": "Aprēķini $4\\sin^2 x+4\\cos^2 x$.",
+      "answer": "4",
+      "hint": "Iznes kopīgo reizinātāju pirms iekavām.",
+      "solution": [
+        "$4\\sin^2x+4\\cos^2x=4(\\sin^2x+\\cos^2x)=4\\cdot1=4$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "1",
+          "misconception": "identity-misuse"
+        },
+        {
+          "value": "8",
+          "misconception": "identity-misuse"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-24",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-24-3",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\sin^2(3x)+\\cos^2(3x)+5$.",
+      "answer": "6",
+      "hint": "Identitāte der jebkuram leņķim, arī $3x$.",
+      "solution": [
+        "$\\sin^2(3x)+\\cos^2(3x)=1$ (leņķis abos ir viens un tas pats: $3x$).",
+        "$1+5=6$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "5",
+          "misconception": "identity-misuse"
+        },
+        {
+          "value": "8",
+          "misconception": "identity-misuse"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-24",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-24-4",
+      "type": "choice",
+      "prompt": "Kurai izteiksmei ir vienāds $1-\\sin^2\\alpha$?",
+      "answer": "b",
+      "hint": "Pārvieto $\\sin^2\\alpha$ pamatidentitātē uz otru pusi.",
+      "solution": [
+        "No $\\sin^2\\alpha+\\cos^2\\alpha=1$ seko $\\cos^2\\alpha=1-\\sin^2\\alpha$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": "a",
+          "label": "$\\sin^2\\alpha$",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "id": "b",
+          "label": "$\\cos^2\\alpha$"
+        },
+        {
+          "id": "c",
+          "label": "$1-\\sin\\alpha$",
+          "misconception": "identity-misuse"
+        },
+        {
+          "id": "d",
+          "label": "$\\cos\\alpha$",
+          "misconception": "identity-misuse"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-24",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-25-1",
+      "type": "choice",
+      "prompt": "Salīdzini: $\\cos 20^\\circ \\;\\_\\_\\; \\cos 70^\\circ$",
+      "answer": ">",
+      "hint": "Kosinuss ir punkta $x$ koordināta. Kurš punkts ir tālāk pa labi?",
+      "solution": [
+        "Pieaugot leņķim no $0^\\circ$ līdz $90^\\circ$, punkts virzās pa kreisi, $x$ samazinās.",
+        "Tāpēc $\\cos20^\\circ>\\cos70^\\circ$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": ">",
+          "label": ">"
+        },
+        {
+          "id": "<",
+          "label": "<",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "id": "=",
+          "label": "=",
+          "misconception": "swap-sin-cos"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-25",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-25-2",
+      "type": "choice",
+      "prompt": "Salīdzini: $\\cos 100^\\circ \\;\\_\\_\\; \\cos 80^\\circ$",
+      "answer": "<",
+      "hint": "Kāda zīme ir kosinusam I un II ceturksnī?",
+      "solution": [
+        "$80^\\circ$ ir I ceturksnī: $\\cos80^\\circ>0$.",
+        "$100^\\circ$ ir II ceturksnī: $\\cos100^\\circ<0$.",
+        "Tāpēc $\\cos100^\\circ<\\cos80^\\circ$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": ">",
+          "label": ">",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "<",
+          "label": "<"
+        },
+        {
+          "id": "=",
+          "label": "=",
+          "misconception": "quadrant-sign"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-25",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-25-3",
+      "type": "choice",
+      "prompt": "Salīdzini: $\\sin 30^\\circ \\;\\_\\_\\; \\sin 150^\\circ$",
+      "answer": "=",
+      "hint": "Abi punkti ir vienā augstumā. Simetrija pret $y$ asi.",
+      "solution": [
+        "$\\sin150^\\circ=\\sin(180^\\circ-30^\\circ)=\\sin30^\\circ=\\frac12$.",
+        "Tātad vienādi."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": ">",
+          "label": ">",
+          "misconception": "reference-angle"
+        },
+        {
+          "id": "<",
+          "label": "<",
+          "misconception": "reference-angle"
+        },
+        {
+          "id": "=",
+          "label": "="
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-25",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-25-4",
+      "type": "choice",
+      "prompt": "Salīdzini: $\\cos 200^\\circ \\;\\_\\_\\; \\cos 160^\\circ$",
+      "answer": "=",
+      "hint": "Punkti leņķiem $160^\\circ$ un $200^\\circ$ ir simetriski pret $x$ asi.",
+      "solution": [
+        "$200^\\circ = 360^\\circ - 160^\\circ$, tāpēc punkti ir simetriski pret $x$ asi.",
+        "Simetriskiem punktiem $x$ koordināta ir vienāda: $\\cos200^\\circ=\\cos160^\\circ$."
+      ],
+      "skillId": "vienibas-rinkis",
+      "choices": [
+        {
+          "id": ">",
+          "label": ">",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "<",
+          "label": "<",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "id": "=",
+          "label": "="
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-25",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-261-1",
+      "type": "numeric",
+      "prompt": "Dota funkcija $f(x)=\\sin\\left(x+\\frac{\\pi}{6}\\right)$. Aprēķini $f\\left(\\frac{\\pi}{3}\\right)$.",
+      "answer": "1",
+      "hint": "Vispirms saskaiti leņķus iekavās.",
+      "solution": [
+        "$\\frac{\\pi}{3}+\\frac{\\pi}{6}=\\frac{2\\pi}{6}+\\frac{\\pi}{6}=\\frac{\\pi}{2}$",
+        "$\\sin\\frac{\\pi}{2}=1$"
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "0",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "value": "sqrt(3)/2",
+          "misconception": "reference-angle"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-26-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-261-2",
+      "type": "numeric",
+      "prompt": "Dota funkcija $f(x)=\\cos\\left(x+\\frac{\\pi}{4}\\right)$. Aprēķini $f\\left(\\frac{\\pi}{4}\\right)$.",
+      "answer": "0",
+      "hint": "$\\frac{\\pi}{4}+\\frac{\\pi}{4}=?$",
+      "solution": [
+        "$\\frac{\\pi}{4}+\\frac{\\pi}{4}=\\frac{\\pi}{2}$",
+        "$\\cos\\frac{\\pi}{2}=0$ (punkts $(0;1)$, $x=0$)."
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "1",
+          "misconception": "swap-sin-cos"
+        },
+        {
+          "value": "sqrt(2)/2",
+          "misconception": "reference-angle"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-26-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-261-3",
+      "type": "numeric",
+      "prompt": "Dota funkcija $f(x)=2\\sin\\left(x-\\frac{\\pi}{6}\\right)$. Aprēķini $f\\left(\\frac{\\pi}{2}\\right)$.",
+      "answer": "sqrt(3)",
+      "hint": "Neaizmirsti reizinātāju 2 iekavu priekšā.",
+      "solution": [
+        "$\\frac{\\pi}{2}-\\frac{\\pi}{6}=\\frac{3\\pi}{6}-\\frac{\\pi}{6}=\\frac{\\pi}{3}$",
+        "$2\\sin\\frac{\\pi}{3}=2\\cdot\\frac{\\sqrt3}{2}=\\sqrt3$"
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "sqrt(3)/2",
+          "misconception": "identity-misuse"
+        },
+        {
+          "value": "1",
+          "misconception": "swap-sin-cos"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-26-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "tv-261-4",
+      "type": "numeric",
+      "prompt": "Dota funkcija $f(x)=\\cos\\left(x-\\frac{\\pi}{3}\\right)$. Aprēķini $f(0)$.",
+      "answer": "1/2",
+      "hint": "Kosinuss negatīvam leņķim: punkts ir simetrisks pret $x$ asi.",
+      "solution": [
+        "$f(0)=\\cos\\left(-\\frac{\\pi}{3}\\right)$",
+        "Punkti $\\frac{\\pi}{3}$ un $-\\frac{\\pi}{3}$ ir simetriski pret $x$ asi, $x$ koordināta vienāda.",
+        "$\\cos\\left(-\\frac{\\pi}{3}\\right)=\\cos\\frac{\\pi}{3}=\\frac12$"
+      ],
+      "skillId": "vienibas-rinkis",
+      "wrongAnswers": [
+        {
+          "value": "-1/2",
+          "misconception": "quadrant-sign"
+        },
+        {
+          "value": "sqrt(3)/2",
+          "misconception": "swap-sin-cos"
+        }
+      ],
+      "meta": {
+        "anchor": "viaa-2025-26-1",
+        "origin": "original",
+        "reviewed": false
+      }
+    }
+  ]
+}

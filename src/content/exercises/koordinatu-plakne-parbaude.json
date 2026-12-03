@@ -1,0 +1,36 @@
+{
+  "id": "koordinatu-plakne-parbaude",
+  "title": "Pārbaudi sevi",
+  "exercises": [
+    {
+      "id": "koordinatu-plakne-c1",
+      "skillId": "koordinatu-plakne",
+      "type": "choice",
+      "prompt": "Kurā koordinātu ceturksnī atrodas punkts $A(-3;2)$?",
+      "answer": "II",
+      "choices": [
+        {
+          "id": "I",
+          "label": "I"
+        },
+        {
+          "id": "II",
+          "label": "II"
+        },
+        {
+          "id": "III",
+          "label": "III"
+        },
+        {
+          "id": "IV",
+          "label": "IV"
+        }
+      ],
+      "hint": "Skaties uz zīmēm: x ir negatīvs, y ir pozitīvs.",
+      "solution": [
+        "$x = -3 < 0$ (pa kreisi no y ass), $y = 2 > 0$ (virs x ass).",
+        "Augšējā kreisā daļa ir II ceturksnis."
+      ]
+    }
+  ]
+}

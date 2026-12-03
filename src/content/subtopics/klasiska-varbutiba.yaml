@@ -1,0 +1,9 @@
+id: klasiska-varbutiba
+topicId: varbutiba
+title: Klasiskā varbūtība
+status: pilot
+prerequisites: [dalas, decimaldalas-un-procenti, iznakumu-uzskaitisana]
+videoKey: prob-pilot
+explanations: [klasiska-varbutiba-visual, klasiska-varbutiba-step-by-step, klasiska-varbutiba-example]
+exerciseSet: klasiska-varbutiba
+practiceSet: klasiska-varbutiba-variants

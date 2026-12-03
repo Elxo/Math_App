@@ -1,0 +1,30 @@
+{
+  "id": "pitagora-teorema-parbaude",
+  "title": "Pārbaudi sevi",
+  "exercises": [
+    {
+      "id": "pitagora-teorema-c1",
+      "skillId": "pitagora-teorema",
+      "type": "numeric",
+      "prompt": "Taisnleņķa trijstūra katetes ir 6 un 8. Aprēķini hipotenūzu.",
+      "answer": "10",
+      "hint": "$c^2 = a^2 + b^2$",
+      "solution": [
+        "$c^2 = 6^2 + 8^2 = 36 + 64 = 100$",
+        "$c = \\sqrt{100} = 10$"
+      ]
+    },
+    {
+      "id": "pitagora-teorema-c2",
+      "skillId": "pitagora-teorema",
+      "type": "numeric",
+      "prompt": "Hipotenūza ir 13, viena katete 5. Aprēķini otru kateti.",
+      "answer": "12",
+      "hint": "$b^2 = c^2 - a^2$",
+      "solution": [
+        "$b^2 = 13^2 - 5^2 = 169 - 25 = 144$",
+        "$b = \\sqrt{144} = 12$"
+      ]
+    }
+  ]
+}

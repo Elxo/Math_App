@@ -1,0 +1,78 @@
+{
+  "id": "varbutiba-diagnostika",
+  "title": "Varbūtības diagnostika",
+  "exercises": [
+    {
+      "id": "vd1",
+      "skillId": "dalas",
+      "type": "numeric",
+      "prompt": "Saīsini daļu $\\frac{6}{36}$.",
+      "answer": "1/6",
+      "hint": "Izdali skaitītāju un saucēju ar lielāko kopīgo dalītāju.",
+      "solution": [
+        "Gan 6, gan 36 dalās ar 6.",
+        "$\\frac{6}{36} = \\frac{6:6}{36:6} = \\frac{1}{6}$"
+      ]
+    },
+    {
+      "id": "vd2",
+      "skillId": "dalas",
+      "type": "numeric",
+      "prompt": "Aprēķini $1-\\frac{5}{6}$.",
+      "answer": "1/6",
+      "hint": "Pieraksti 1 kā daļu ar saucēju 6.",
+      "solution": [
+        "$1 = \\frac{6}{6}$",
+        "$\\frac{6}{6} - \\frac{5}{6} = \\frac{1}{6}$"
+      ]
+    },
+    {
+      "id": "vd3",
+      "skillId": "decimaldalas-un-procenti",
+      "type": "numeric",
+      "prompt": "Pieraksti $0{,}25$ kā parastu daļu.",
+      "answer": "1/4",
+      "hint": "$0{,}25$ ir 25 simtdaļas.",
+      "solution": [
+        "$0{,}25 = \\frac{25}{100}$",
+        "$\\frac{25}{100} = \\frac{1}{4}$"
+      ]
+    },
+    {
+      "id": "vd4",
+      "skillId": "decimaldalas-un-procenti",
+      "type": "numeric",
+      "prompt": "Cik procenti ir $\\frac{3}{8}$? (atbildi skaitli bez % zīmes)",
+      "answer": "37.5",
+      "hint": "Lai daļu pārvērstu procentos, reizini to ar 100.",
+      "solution": [
+        "$\\frac{3}{8} = 3 : 8 = 0{,}375$",
+        "$0{,}375 \\cdot 100 = 37{,}5$, tātad $37{,}5\\%$."
+      ]
+    },
+    {
+      "id": "vd5",
+      "skillId": "iznakumu-uzskaitisana",
+      "type": "numeric",
+      "prompt": "Cik dažādi iznākumi iespējami, metot divus metamos kauliņus?",
+      "answer": "36",
+      "hint": "Katram no 6 pirmā kauliņa iznākumiem ir 6 otrā kauliņa iznākumi.",
+      "solution": [
+        "Pirmajam kauliņam ir 6 iznākumi, otrajam arī 6.",
+        "Pēc reizināšanas likuma: $6 \\cdot 6 = 36$."
+      ]
+    },
+    {
+      "id": "vd6",
+      "skillId": "iznakumu-uzskaitisana",
+      "type": "numeric",
+      "prompt": "Cik dažādi iznākumi iespējami, metot divas monētas?",
+      "answer": "4",
+      "hint": "Izraksti tos: ĢĢ, ĢC, …",
+      "solution": [
+        "Iznākumi: ĢĢ, ĢC, CĢ, CC.",
+        "Pavisam $2 \\cdot 2 = 4$."
+      ]
+    }
+  ]
+}

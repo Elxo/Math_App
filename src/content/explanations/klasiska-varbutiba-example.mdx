@@ -1,0 +1,36 @@
+---
+subtopicId: klasiska-varbutiba
+style: example
+title: Ar piemēru
+reviewed: false
+---
+
+**Bumbiņas maisā.** Maisā ir 2 sarkanas, 3 zaļas un 5 zilas bumbiņas. Neskatoties izvelk vienu. Kāda ir varbūtība, ka tā ir zaļa?
+
+Iedomājies, ka katrai bumbiņai ir savs numurs — tad katra bumbiņa ir viens iznākums, un visi ir vienlīdz iespējami.
+
+- Visas bumbiņas: $n = 2 + 3 + 5 = 10$.
+- Zaļās: $m = 3$.
+
+$$
+P(\text{zaļa}) = \frac{3}{10} = 0{,}3
+$$
+
+Saucējā ir **visas** bumbiņas, nevis tikai „pārējās”. Ja dalītu ar 7 (sarkanās un zilās), sanāktu nepareizi.
+
+**Divas monētas.** Met divas monētas. Kāda ir varbūtība, ka uzkritīs viens ģerbonis un viens cipars?
+
+Kārdinoši domāt, ka iznākumi ir trīs: „divi ģerboņi”, „divi cipari”, „pa vienam”. Bet tie **nav vienlīdz iespējami**! Iedomājies, ka viena monēta ir 1 eiro, otra — 2 eiro. Tad iznākumi ir:
+
+| 1 € | 2 € |
+|---|---|
+| Ģ | Ģ |
+| Ģ | C |
+| C | Ģ |
+| C | C |
+
+ĢC un CĢ ir divi dažādi iznākumi. Tātad $n = 4$, $m = 2$ un
+
+$$
+P = \frac{2}{4} = \frac{1}{2}.
+$$

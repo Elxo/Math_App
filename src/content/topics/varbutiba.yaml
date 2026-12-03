@@ -1,0 +1,15 @@
+id: varbutiba
+title: Varbūtība un kombinatorika
+intro: Kā saskaitīt iznākumus un aprēķināt, cik iespējams ir kāds notikums. Eksāmenā šie uzdevumi bieži ir īsi, bet viltīgi.
+order: 3
+prerequisites: [dalas, decimaldalas-un-procenti, iznakumu-uzskaitisana]
+subtopics:
+  - reizinasanas-likums
+  - permutacijas
+  - izvietojumi
+  - kombinacijas
+  - klasiska-varbutiba
+  - pretejs-notikums
+  - neatkarigi-notikumi
+  - statistiska-varbutiba
+diagnostic: varbutiba-diagnostika

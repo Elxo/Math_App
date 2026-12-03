@@ -1,0 +1,18 @@
+{
+  "id": "specialie-trijsturi-parbaude",
+  "title": "Pārbaudi sevi",
+  "exercises": [
+    {
+      "id": "specialie-trijsturi-c1",
+      "skillId": "specialie-trijsturi",
+      "type": "numeric",
+      "prompt": "Taisnleņķa trijstūrī viens leņķis ir $30^\\circ$, hipotenūza 2. Aprēķini kateti, kas atrodas pretī $30^\\circ$ leņķim.",
+      "answer": "1",
+      "hint": "Katete pretī $30^\\circ$ leņķim ir puse no hipotenūzas.",
+      "solution": [
+        "Katete pretī $30^\\circ$ leņķim ir puse no hipotenūzas.",
+        "$\\frac{2}{2} = 1$"
+      ]
+    }
+  ]
+}

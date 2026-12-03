@@ -1,0 +1,97 @@
+{
+  "id": "trigonometrija-diagnostika",
+  "title": "Trigonometrijas diagnostika",
+  "exercises": [
+    {
+      "id": "td1",
+      "skillId": "pitagora-teorema",
+      "type": "numeric",
+      "prompt": "Taisnleņķa trijstūra katetes ir 6 un 8. Aprēķini hipotenūzu.",
+      "answer": "10",
+      "hint": "$c^2 = a^2 + b^2$",
+      "solution": [
+        "$c^2 = 6^2 + 8^2 = 36 + 64 = 100$",
+        "$c = \\sqrt{100} = 10$"
+      ]
+    },
+    {
+      "id": "td2",
+      "skillId": "pitagora-teorema",
+      "type": "numeric",
+      "prompt": "Hipotenūza ir 13, viena katete 5. Aprēķini otru kateti.",
+      "answer": "12",
+      "hint": "$b^2 = c^2 - a^2$",
+      "solution": [
+        "$b^2 = 13^2 - 5^2 = 169 - 25 = 144$",
+        "$b = \\sqrt{144} = 12$"
+      ]
+    },
+    {
+      "id": "td3",
+      "skillId": "koordinatu-plakne",
+      "type": "choice",
+      "prompt": "Kurā koordinātu ceturksnī atrodas punkts $A(-3;2)$?",
+      "answer": "II",
+      "choices": [
+        {
+          "id": "I",
+          "label": "I"
+        },
+        {
+          "id": "II",
+          "label": "II"
+        },
+        {
+          "id": "III",
+          "label": "III"
+        },
+        {
+          "id": "IV",
+          "label": "IV"
+        }
+      ],
+      "hint": "Skaties uz zīmēm: x ir negatīvs, y ir pozitīvs.",
+      "solution": [
+        "$x = -3 < 0$ (pa kreisi no y ass), $y = 2 > 0$ (virs x ass).",
+        "Augšējā kreisā daļa ir II ceturksnis."
+      ]
+    },
+    {
+      "id": "td4",
+      "skillId": "specialie-trijsturi",
+      "type": "numeric",
+      "prompt": "Taisnleņķa trijstūrī viens leņķis ir $30^\\circ$, hipotenūza 2. Aprēķini kateti, kas atrodas pretī $30^\\circ$ leņķim.",
+      "answer": "1",
+      "hint": "Katete pretī $30^\\circ$ leņķim ir puse no hipotenūzas.",
+      "solution": [
+        "Katete pretī $30^\\circ$ leņķim ir puse no hipotenūzas.",
+        "$\\frac{2}{2} = 1$"
+      ]
+    },
+    {
+      "id": "td5",
+      "skillId": "kvadratsaknes",
+      "type": "numeric",
+      "prompt": "Aprēķini $\\sqrt{1-\\left(\\frac{3}{5}\\right)^2}$.",
+      "answer": "4/5",
+      "hint": "Vispirms aprēķini kvadrātu un starpību zem saknes.",
+      "solution": [
+        "$\\left(\\frac{3}{5}\\right)^2 = \\frac{9}{25}$",
+        "$1 - \\frac{9}{25} = \\frac{16}{25}$",
+        "$\\sqrt{\\frac{16}{25}} = \\frac{4}{5}$"
+      ]
+    },
+    {
+      "id": "td6",
+      "skillId": "kvadratsaknes",
+      "type": "expression",
+      "prompt": "Vienkāršo $\\frac{\\sqrt{12}}{2}$.",
+      "answer": "sqrt(3)",
+      "hint": "$12 = 4 \\cdot 3$, un $\\sqrt{4} = 2$.",
+      "solution": [
+        "$\\sqrt{12} = \\sqrt{4 \\cdot 3} = 2\\sqrt{3}$",
+        "$\\frac{2\\sqrt{3}}{2} = \\sqrt{3}$"
+      ]
+    }
+  ]
+}
